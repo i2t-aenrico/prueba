@@ -1,0 +1,92 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true" *ngIf="loading">
+    <mat-expansion-panel-header style="width: 100%; text-align: center;">
+        <mat-panel-title class="font-inter-black">
+            Listado de apuestas anteriores
+            <p class="titulo-centrado">
+                {{this.producto.name}}
+                <i class="material-icons" style="color: white; cursor: pointer;" matTooltip="Seleccionar Sorteo"
+                    [matMenuTriggerFor]="menuProducto">expand_more
+                </i>
+            </p>
+
+            <mat-menu #menuProducto="matMenu" yPosition="below" xPosition="before" panelClass="menu-ancho-custom">
+                <ng-container *ngIf="productosDisponibles.length > 0; else sinSorteos">
+                    <button mat-menu-item *ngFor="let s of productosDisponibles" (click)="seleccionarProducto(s)">
+                        {{ s.name }}
+                    </button>
+                </ng-container>
+                <ng-template #sinSorteos>
+                    <span class="font-inter-black mensaje-sin-sorteos">No hay sorteos disponibles</span>
+                </ng-template>
+            </mat-menu>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="container-table">
+        <table mat-table [dataSource]="apuestaAnteriores" class="tabla">
+
+            <ng-container matColumnDef="nrosorteo">
+                <th mat-header-cell *matHeaderCellDef style="text-align: center;" class="font-inter-black"> NÚMERO
+                    SORTEO </th>
+                <td mat-cell *matCellDef="let apuesta" style="text-align: center;" class="nro-sorteo font-inter-black">
+                    {{
+                    apuesta.nrosorteo }} </td>
+
+            </ng-container>
+
+            <ng-container matColumnDef="fecha">
+                <th mat-header-cell *matHeaderCellDef style="text-align: center;" class="font-inter-black"> FECHA </th>
+                <td mat-cell *matCellDef="let apuesta" style="text-align: center;" class="font-inter-black"> {{
+                    apuesta.fecha }} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="dia_semana">
+                <th mat-header-cell *matHeaderCellDef style="text-align: center;" class="font-inter-black"> DÍA </th>
+                <td mat-cell *matCellDef="let apuesta" style="text-align: center;" class="font-inter-black"> {{
+                    utilsService.capitalizarPrimeraLetra(apuesta.dia_semana) }} </td>
+            </ng-container>
+
+            <ng-container matColumnDef="apuestas">
+                <th mat-header-cell *matHeaderCellDef style="text-align: center;" class="font-inter-black"> APUESTAS
+                </th>
+                <td mat-cell *matCellDef="let apuesta" style="text-align: center;" class="apuestas font-inter-black"> {{
+                    apuesta.apuestas | number:'1.0-0'
+                    }} </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="['nrosorteo', 'fecha', 'dia_semana', 'apuestas']"
+                class="mat-table-header-gradient"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['nrosorteo', 'fecha', 'dia_semana', 'apuestas'];"></tr>
+
+        </table>
+    </div>
+
+    <div class="container-apuesta">
+
+        <form action="" [formGroup]="apuestaEstimadaForm">
+
+
+            <mat-form-field appearance="outline" class="mi-form-field">
+                <mat-label>Apuesta Estimada Sorteo N°{{this.nroUltimoSorteo}}</mat-label>
+                <input matInput type="text" formControlName="apuestaEstimada" (input)="formatearNumeroCampo($event)">
+
+            </mat-form-field>
+
+        </form>
+
+    </div>
+    <div class="container-buttons-wrapper">
+        <div class="container-buttons" *ngIf="loading">
+            <button class="font-inter-black mine-btnbig" style="font-weight: 700 !important;" mat-flat-button
+                type="button" routerLink="/menu">VOLVER</button>
+            <button class="font-inter-black mine-btnbig" style="font-weight: 700 !important;" mat-flat-button
+                type="submit" (click)="insertarApuesta()">GUARDAR</button>
+        </div>
+    </div>
+
+</mat-expansion-panel>
+
+<div class="sin-sorteo" *ngIf="!loading">
+    <h2 style="width: 100%; text-align: center;">{{ mensaje }}</h2>
+    <app-loading [titulo]="'Cargando'"></app-loading>
+</div>

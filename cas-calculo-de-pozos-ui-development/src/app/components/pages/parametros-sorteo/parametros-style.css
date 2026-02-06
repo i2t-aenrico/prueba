@@ -1,0 +1,267 @@
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+.actions-container, .mensaje-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+.parametros-grid {
+  display: grid;
+  border: 1px solid #ccc;
+  border-radius: 2rem;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.header-cell, .label-cell, .data-cell, .section-title-cell {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.header-cell {
+  justify-content: center;
+  font-size: 1.4em;
+  font-weight: bold;
+  background-color: #f0f0f0;
+  min-height: 50px;
+  border-bottom: 2px solid #ccc;
+  border-right: 1px solid #ccc;
+}
+.header-cell.label-header {
+  border-right: 2px solid #ccc;
+}
+.parametros-grid > div:last-child {
+  border-right: none;
+}
+
+.section-title-cell {
+  grid-column: 1 / -1;
+  background: linear-gradient(to right,
+    #c5191a 0%,
+    #ff6700 50%,
+    #c5191a 100%);
+  color: white;
+  font-weight: bold;
+  font-size: 1.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-top: 1px solid #999;
+  border-bottom: 1px solid #999;
+  position: relative;
+}
+
+.label-cell {
+  justify-content: flex-start;
+  font-weight: 500;
+  padding-left: 1.5rem;
+  border-right: 2px solid #ccc;
+  border-top: 1px solid #eee;
+  min-height: 70px;
+}
+.data-cell {
+  border-right: 1px solid #ccc;
+  border-top: 1px solid #eee;
+  padding: 4px;
+}
+
+.sub-column-container {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+
+.sub-column-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding:10px;
+}
+.sub-column-item.with-title {
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.sub-column-item h4 {
+  font-weight: bold;
+  font-size: 1.2em;
+  margin: 0;
+  padding-bottom: 10px;
+}
+.divider-left {
+  border-left: 2px solid #b0b0b0;
+ 
+}
+
+:host ::ng-deep .mat-mdc-form-field-infix {
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+:host ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+input[matInput] {
+  text-align: center;
+  cursor: initial;
+}
+
+
+.actions-container, .mensaje-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+.hidden-brinco-column {
+  display: none !important;
+}
+
+.full-width-cell {
+  grid-column: 1 / -1;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.sub-column-item.with-brinco-title {
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+.subtitle-header {
+  min-height: 40px !important;
+  border-top: 1px solid #eee;
+}
+
+/* --- ESTILOS PARA MODO EDICIÓN --- */
+.edit-actions {
+   position: absolute;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+::ng-deep .mat-mdc-icon-button {
+  margin: 0;
+  padding: 0;
+  min-width: auto;
+  width: 10px;
+  height: 10px;
+  line-height: 1;
+}
+
+::ng-deep .mat-mdc-icon-button .mat-mdc-button-touch-target {
+  width: 5px;  
+  height: 5px;
+}
+
+.parametros-grid.modo-edicion .fila-no-editable {
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+:host ::ng-deep .parametros-grid.modo-edicion .fila-editable .mat-mdc-text-field-wrapper {
+  background-color: rgba(225, 225, 225, 0.527) !important;
+  border: 2px solid #ff6700 !important;
+  border-radius: 4px;
+  transition: background-color 0.3s ease-in-out;
+}
+
+:host ::ng-deep .parametros-grid.modo-edicion .fila-editable .mat-mdc-text-field-wrapper input {
+  cursor: text !important;
+}
+
+.parametros-grid > .subtitle-row {
+  min-height: 40px; 
+  height: 50px;   
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-top: 1px solid #ccc;
+  background-color: #f9f9f9;
+  align-items: center;
+}
+
+/* Ajuste para el texto del subtítulo */
+.subtitle-row h4 {
+  font-size: 1.1em;
+  font-weight: bold;
+  margin: 0;
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; 
+  height: 100%;
+  padding: 8px 4px;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .parametros-grid:not(.modo-edicion) input[matInput] {
+  pointer-events: none;
+  cursor: initial;
+}
+
+:host ::ng-deep .parametros-grid:not(.modo-edicion)
+.mat-mdc-text-field-wrapper:hover,
+:host ::ng-deep .parametros-grid:not(.modo-edicion)
+.mat-mdc-text-field-wrapper.mat-mdc-focused {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  margin: 19px;
+  font-size: 3.8rem;
+  font-weight: 600;
+}
+
+mat-expansion-panel{
+    background-color:  #f2f2f2;
+}
+.mat-expansion-panel-header:not([aria-disabled="true"]):hover,
+.mat-expansion-panel-header:not([aria-disabled="true"]):focus,
+.mat-expansion-panel-header.mat-expanded:hover,
+.mat-expansion-panel-header.mat-expanded:focus {
+  background: linear-gradient(to right,
+    #c5191a 0%,
+    #ff6700 50%,
+    #c5191a 100%) !important;
+}
+
+.content {
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+.contenedor-blanco{
+  width: 89%;
+  padding:20px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 2rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 50px 16px;
+  color: #fff;
+}

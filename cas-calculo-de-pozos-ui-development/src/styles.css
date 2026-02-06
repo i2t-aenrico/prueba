@@ -1,0 +1,750 @@
+/* You can add global styles to this file, and also import other style files */
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import "./m-modified.css";
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter_18pt-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter_18pt-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter_18pt-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter_18pt-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+.font-inter-regular {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 400 !important;
+}
+
+.font-inter-medium {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 500 !important;
+}
+
+.font-inter-bold {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 700 !important;
+}
+
+.font-inter-black {
+  font-family: "Inter", sans-serif !important;
+  font-weight: 900 !important;
+}
+
+body {
+  background-color: #f5f5f5;
+}
+
+.mat-table-header-gradient {
+  background: linear-gradient(to right, #ff6700, #ef2e7d) !important;
+  color: white;
+}
+
+.mat-expansion-panel-header-titulo-principal {
+  background: linear-gradient(to right, #c5191a 0%, #ff6700 50%, #c5191a 100%);
+}
+
+mat-expansion-panel-header {
+  /* background-color:#66727d !important; */
+  background: linear-gradient(
+    to right,
+    #c5191a 0%,
+    #ff6700 50%,
+    #c5191a 100%
+  ) !important;
+  color: #fff !important;
+  height: 40px !important;
+}
+
+mat-panel-title {
+  color: #fff !important;
+  font-size: 14px !important;
+  font-family: "Lato", sans-serif;
+}
+
+input,
+p {
+  font-family: "Lato", sans-serif !important;
+}
+
+h2 {
+  font-size: 26px !important;
+  font-family: "Lato", sans-serif !important;
+  font-weight: 300;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+h5 {
+  font-size: 18px !important;
+  font-family: "Lato", sans-serif !important;
+  font-weight: 300;
+  margin-top: 10px;
+  margin-bottom: 0px;
+}
+
+h6 {
+  font-size: 15px !important;
+  font-family: "Lato", sans-serif !important;
+  font-weight: bold;
+  /*margin-top: 10px;
+  margin-bottom: 0px;*/
+}
+
+.mat-expansion-indicator::after {
+  color: #ffffff !important;
+}
+
+.mine-btnforms {
+  /*width:100% !important;*/
+  min-width: 0px !important;
+  background-color: #f08377 !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+.mine-btnforms-gray {
+  /*width:100% !important;*/
+  min-width: 0px !important;
+  background-color: grey !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+.mine-btnbig {
+  /*width:100% !important;*/
+  background-color: #494963 !important;
+  font-family: "Lato", sans-serif !important;
+  font-size: 14px !important;
+  color: white !important;
+}
+
+.mine-btnbig-green {
+  /*width:100% !important;*/
+  background-color: #26b476 !important;
+  font-family: "Lato", sans-serif !important;
+  font-size: 14px !important;
+  color: white;
+}
+.mine-btnbig:disabled,
+.mine-btnbig[disabled] {
+  /*width:100% !important;*/
+  background-color: rgba(0, 0, 0, 0.12) !important;
+  font-family: "Lato", sans-serif !important;
+  font-size: 14px !important;
+}
+
+.mine-btnbig-grey {
+  /*width:100% !important;*/
+  background-color: grey !important;
+  font-family: "Lato", sans-serif !important;
+  font-size: 14px !important;
+}
+
+.mat-menu-content {
+  padding-top: 0px !important;
+  padding-bottom: 0px !important;
+}
+
+.mat-menu-panel {
+  margin-top: 40px;
+}
+
+.mat-menu-item {
+  /*background-color:#534d64 !important;*/
+  font-family: "Lato", sans-serif !important;
+  font-size: 14px !important;
+  /*color: #fff !important;*/
+}
+
+.mat-mdc-header-row {
+  height: 35px !important;
+  background-color: #66727d !important;
+}
+
+.mat-mdc-header-cell {
+  color: #fff !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+.mat-sort-header-arrow {
+  color: #fff;
+}
+
+.mat-column-select {
+  overflow: initial;
+}
+
+.mat-button-wrapper {
+  color: #f0f0f0;
+  font-weight: bold;
+}
+
+.mat-paginator-icon {
+  color: #6e6e6e;
+  font-weight: bold;
+}
+
+.mat-datepicker-toggle-default-icon {
+  color: #6e6e6e;
+  font-weight: bold;
+}
+
+/* sección para modales|dialogos */
+.cdk-overlay-container,
+.cdk-overlay-pane {
+  z-index: 2150 !important;
+}
+
+/* Formato de los labels para los tab-group */
+.nsm-body .mat-tab-label {
+  width: 100%;
+  background-color: whitesmoke;
+}
+.nsm-body .mat-ink-bar {
+  width: 50%;
+  background-color: #f08377 !important;
+}
+
+/* primer dialogo */
+/* .nsm-dialog { width: 85% !important; max-width: 2000px !important; border-radius: 10px !important; padding: 12px 0 0 0 ; } */
+/* .nsm-dialog { width: 85% !important; max-width: 2000px !important; border-radius: 10px !important; padding: 12px 0 0 0 ; } */
+
+/* Alto mínimo para que no se achique la lista de filtros */
+.overlay-cons-din-exp .nsm-content,
+.overlay-cons-din .nsm-content,
+.overlay-evidencias .nsm-content,
+.overlay-cons-din2 .nsm-content,
+.overlay-img .nsm-content {
+  min-height: 500px;
+}
+
+.overlay-formulario .nsm-content {
+  min-height: 300px;
+}
+.overlay-filtros .nsm-content,
+.overlay-columnas .nsm-content,
+.overlay-filtros-n2 .nsm-content,
+.overlay-columnas-n2 .nsm-content,
+.overlay-img .nsm-content {
+  min-height: unset;
+}
+
+/* .overlay-cons-din.nsm-dialog { width: 85% !important; max-width: 2000px !important; */
+.overlay-cons-din-exp.nsm-dialog,
+.overlay-cons-din.nsm-dialog,
+.overlay-evidencias.nsm-dialog {
+  width: 85vw !important;
+  max-width: 2000px !important;
+}
+.overlay-formulario.nsm-dialog {
+  width: 55vw !important;
+  max-width: 800px !important;
+}
+.overlay-imput-comp.nsm-dialog,
+.overlay-gastos-sin-comp.nsm-dialog {
+  width: 90vw !important;
+  max-width: 2500px !important;
+}
+
+/* orden z-index: .overlay-cons-din,
+               .overlay-filtros|.overlay-columnas ,
+               abm,
+               .overlay-cons-din-n2,
+               .overlay-filtros-n2|.overlay-columnas-n2 */
+
+.overlay-cons-din.nsm-content,
+.overlay-cons-din-exp.nsm-content {
+  max-width: 2000px !important;
+  z-index: 2000 !important;
+}
+
+/* Para que el segundo dialogo de consulta dinamica no quede detrás del primero */
+/* .overlay-cons-din2.nsm-dialog { width: 85vw !important; max-width: 2000px !important; z-index: 1100 !important; */
+app-cons-din-n2 ngx-smart-modal div {
+  /* width: 85vw !important;  */
+  max-width: 2000px !important;
+  z-index: 4100 !important;
+  /*  border-radius: 10px !important; padding: 12px 0 0 0 ; background-color: thistle */
+}
+app-imputar-oc ngx-smart-modal div {
+  /* width: 85vw !important;  */
+  max-width: 2000px !important;
+  z-index: 4100 !important;
+  /*  border-radius: 10px !important; padding: 12px 0 0 0 ; background-color: thistle */
+}
+
+.overlay-filtros.nsm-dialog,
+.overlay-columnas.nsm-dialog {
+  width: 60vw !important;
+  max-width: 2000px !important;
+  z-index: 2100 !important;
+  /* { width: 60% !important; max-width: 2000px !important; */
+  /*  border-radius: 10px !important; padding: 12px 0 0 0 ; background-color: purple */
+}
+
+.overlay-filtros-n2.nsm-dialog,
+.overlay-columnas-n2.nsm-dialog {
+  width: 60vw !important;
+  max-width: 2000px !important;
+  z-index: 4200 !important;
+  /* { width: 60% !important; max-width: 2000px !important; */
+  /*  border-radius: 10px !important; padding: 12px 0 0 0 ; background-color: purple */
+}
+
+.overlay-abm.nsm-dialog {
+  width: 85vw !important;
+  max-width: 2000px !important;
+  z-index: 3100 !important;
+}
+/*  */
+app-cons-din > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 2100 !important;
+}
+app-cons-din > ngx-smart-modal > div.overlay.nsm-overlay-open > div {
+  z-index: 2110 !important;
+}
+
+app-cd-filtros > ngx-smart-modal > div.overlay.nsm-overlay-open,
+app-cd-tabla > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 2200 !important;
+}
+app-cd-filtros > ngx-smart-modal > div.overlay.nsm-overlay-open > div,
+app-cd-tabla > ngx-smart-modal > div.overlay.nsm-overlay-open > div {
+  z-index: 2210 !important;
+}
+
+app-cd-abm > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 2300 !important;
+}
+app-cd-abm > ngx-smart-modal > div.overlay.nsm-overlay-open > div {
+  z-index: 2310 !important;
+}
+
+app-cons-din-n2 > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 2400 !important;
+}
+app-cons-din-n2 > ngx-smart-modal > div.overlay.nsm-overlay-open > div {
+  z-index: 2410 !important;
+}
+
+app-cd-filtros-n2 > ngx-smart-modal > div.overlay.nsm-overlay-open,
+app-cd-tabla-n2 > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 9999 !important;
+}
+app-cd-filtros-n2 > ngx-smart-modal > div.overlay.nsm-overlay-open,
+app-cd-tabla-n2 > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 9999 !important;
+}
+
+app-confirmar > ngx-smart-modal > div.overlay.nsm-overlay-open {
+  z-index: 3100 !important;
+}
+app-confirmar > ngx-smart-modal > div.overlay.nsm-overlay-open > div {
+  z-index: 3110 !important;
+}
+
+/*
+app-cons-din
+app-cd-filtros, app-cd-tabla
+app-cd-abm
+app-cons-din-n2
+app-cd-filtros-n2, app-cd-tabla-n2
+app-confirmar
+*/
+
+/* .modal-body { background-color: saddlebrown} */
+/* primer dialogo de filtros/columnas */
+/* .nsm-dialog .nsm-content .nsm-body div, */
+/* .nsm-dialog .nsm-content .nsm-body div app-consulta-dinamica app-cd-filtros,
+.nsm-dialog .nsm-content .nsm-body div app-consulta-dinamica app-cd-tablas
+{
+  width: 50% !important; max-width: 2000px !important; border-radius: 10px !important; padding: 12px 0 0 0 ;
+} */
+
+/* app-cd-filtros.nsm-dialog { width: 55% !important; max-width: 2000px !important; border-radius: 10px !important; padding: 12px 0 0 0 ; }
+ */
+/*  app-cd-filtros ngx-smart-modal div div div.nsm-dialog,
+ app-cd-filtros ngx-smart-modal div div.nsm-dialog,
+ { width: 55% !important; max-width: 2000px !important; border-radius: 10px !important; padding: 12px 0 0 0 ; } */
+/* .cdk-global-overlay-wrapper {
+  z-index: 1000;
+} */
+.mat-checkbox-layout {
+  white-space: normal !important;
+}
+
+/* .tablaRets_LiqXLote{
+  width: 50%;
+  margin-left: 50%;
+} */
+
+table.tablaRets_LiqXLote tbody tr td.mat-column-monto {
+  color: red;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.row .col > mat-form-field {
+  width: 100%;
+}
+
+.list_icons {
+  cursor: pointer;
+  color: black;
+}
+
+.btn-mg-field {
+  margin-top: 11px !important;
+}
+
+.btn-etangram-ok {
+  background-color: #f08377 !important;
+}
+
+.btn-etangram-ko {
+  background-color: #808080 !important;
+  margin-right: 10px !important;
+}
+
+.btn-etangram-div {
+  text-align: right;
+  padding-top: 10px;
+}
+
+.btn-etangram-list-div {
+  text-align: right;
+  padding-top: 0px;
+}
+
+.frm-line-etangram {
+  border-style: solid;
+  border-width: 2px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+  padding: 1%;
+  border-color: #66727d;
+  background-color: #fff;
+}
+
+.cont-etangram {
+  padding: 10px 2% 10px 2%;
+}
+
+.cont-etangram-message {
+  margin-top: 5px;
+  margin-bottom: 5px;
+  text-align: center;
+  color: grey;
+}
+
+.row {
+  margin-bottom: 5px;
+}
+
+/* =============================================================================================================
+ estilos :liquidacion-por-lote,  liquidacion-por-proveedor, datos-proveedores
+ ==================================================================================================================== */
+.m-top {
+  margin-top: 5px;
+}
+.m-top-row {
+  margin-top: 10px;
+}
+
+.m-top-row2 {
+  margin-top: 15px;
+}
+
+.m-top-row1 {
+  margin-top: 25px;
+}
+
+.row-add-article {
+  margin-top: 25px;
+  margin-bottom: 5px;
+}
+
+.row-buttons {
+  margin-top: 25px;
+  margin-bottom: 5px;
+}
+
+.row-mt-mb {
+  margin-top: 20px !important;
+  margin-bottom: 15px !important;
+}
+
+.liq-prov {
+  margin-top: 10px;
+  margin-bottom: 0px !important;
+}
+.row-mt-mb-w {
+  margin-top: 15px;
+  margin-bottom: 20px;
+  width: 100% !important;
+}
+
+/* <a> */
+.pointer-color {
+  color: #000;
+  cursor: pointer;
+}
+
+.t-aligne {
+  text-align: right !important;
+}
+
+.t-aligne-l {
+  text-align: left;
+}
+
+.t-aligne-c {
+  text-align: center;
+}
+
+.boton-mr25 {
+  margin-right: 25px !important;
+}
+
+.boton-mr10 {
+  margin-right: 10px !important;
+}
+
+.mat-form-w {
+  width: 100%;
+}
+
+.mat-hour {
+  width: 35% !important;
+}
+
+.mat-form-wd {
+  width: 100%;
+  display: inline-block;
+}
+
+.mat-card-liq {
+  text-align: center;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  color: grey;
+}
+
+.table-font {
+  font-family: "Lato", sans-serif !important;
+}
+
+.span-liq {
+  display: flex;
+  margin-bottom: 10px !important;
+  width: 50%;
+  padding-left: 50%;
+}
+
+.span-liq-2 {
+  display: flex;
+  margin-bottom: 10px !important;
+  width: 50%;
+  padding-left: 42%;
+}
+
+.span-liq-1 {
+  display: flex;
+  margin-bottom: 10px !important;
+}
+
+.span-flex {
+  display: flex;
+}
+
+.no-sesion {
+  text-align: center;
+  font-weight: bold;
+}
+
+.modo-cons {
+  color: #000;
+}
+
+.i-font {
+  font-size: 20px;
+}
+
+.p-font {
+  font-weight: bold;
+}
+
+.dat-cabecera {
+  font-size: 11px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  color: #666;
+}
+
+.dat-cabecera1 {
+  margin-top: 7px;
+}
+
+.d-inline {
+  display: inline-block;
+}
+
+.d-inline-f {
+  display: inline-flex;
+}
+.col-dat-prov {
+  display: inline-block;
+  padding: 0px;
+}
+
+mat-label {
+  background-color: white;
+  padding: 5px;
+}
+
+/* label de input de formularios  */
+::ng-deep mat-label {
+  background-color: white;
+  padding: 5px;
+}
+
+/* selector mes del calendario */
+.mat-calendar-period-button .mat-button-wrapper {
+  color: black !important;
+}
+
+/* ==================================================================================================================== */
+body.dialog-open {
+  overflow: auto !important;
+}
+
+.boton-deshabilitado {
+  color: lightgrey;
+  cursor: default;
+}
+
+.boton-success {
+  color: limegreen;
+  cursor: default;
+}
+
+.boton:disabled {
+  background-color: lightgrey !important;
+}
+
+.boton-icono {
+  border: 0 !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+}
+
+/* unificar altura interacción usuario
+ * select, input, fecha, etc */
+.entrada-usuario {
+  height: 5em;
+}
+
+.alert-danger {
+  background-color: #ffe0e0;
+  text-align: center;
+}
+.alert-success {
+  background-color: #36f456;
+}
+.alert {
+  padding: 20px;
+  color: white;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.container-pagina {
+  padding: 6vh;
+}
+
+.mat-mdc-menu-panel {
+  max-width: none !important;
+  min-width: 300px !important;
+}
+
+/* Reglas para manejar estilos de la pantalla de simulacion de escenarios */
+
+.input-hover .mat-mdc-text-field-wrapper {
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  background-color: #f8f8f8;
+  border-radius: 6px;
+}
+
+.input-hover:hover .mat-mdc-text-field-wrapper {
+  background-color: #e3f2fd !important;
+  border-color: #64b5f6 !important;
+}
+
+.input-hover:hover .mdc-notched-outline__leading,
+.input-hover:hover .mdc-notched-outline__trailing,
+.input-hover:hover .mdc-notched-outline__notch {
+  border-color: #64b5f6 !important;
+}
+
+/* Reglas para manejar estilo del dialog de simulacion de escenarios */
+
+.dialog-detalle-escenario h2,
+.dialog-detalle-escenario p {
+  text-align: center;
+  width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  font-size: 18px;
+  font-weight: 550;
+}
+
+.dialog-detalle-escenario div:last-child {
+  text-align: center !important;
+  margin-top: 0px !important;
+  margin-right: 0 !important;
+  border-radius: 16px;
+}
+.dialog-detalle-escenario .mat-mdc-dialog-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+/* ========================================= */
+/* Estilos modal publicacion extracto */
+.dialogo-sin-padding-confirmacion .mat-dialog-container {
+    border-radius: 10px !important; 
+    overflow: hidden !important; 
+    background: transparent !important; 
+}
+/* ========================================= */
+/* Estilos modal subir archivos - bitacora*/
+.custom-modal-container{
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    padding: 0 !important;
+    border-radius: 22px !important;
+    overflow: hidden !important;
+  }
+}

@@ -1,0 +1,50 @@
+.close-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgb(255, 136, 136);
+  color: white;
+}
+.close-button:hover {
+  background-color: rgb(250, 96, 96);
+}
+.tabla-container {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ffffff;
+}
+.conteiner-filtros {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+#buscador {
+  margin-top: 7px;
+}
+#filtro {
+  height: 56px;
+  margin-top: 7px;
+  width: 187px;
+}
+.mat-table-header-gradient th {
+  background: none !important;
+  border: none !important;
+  cursor: default;
+}
+.t-head {
+  display: flex;
+  align-items: center;
+}
+table tr:hover {
+  background-color: #d4c6bc;
+  cursor: pointer;
+  width: 100%;
+}
+td {
+  border: none;
+  margin-top: 18px;
+  padding-right: 0;
+}
+.mat-column-autoridad {
+  width: 64%;
+}

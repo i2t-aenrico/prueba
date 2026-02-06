@@ -1,0 +1,132 @@
+<div class="parametros-grid"
+  [style.grid-template-columns]="'200px repeat(' + parametros.columnasVisuales.length + ', 1fr)'"
+  [class.modo-edicion]="modoEdicion">
+
+  <div class="header-cell label-header"></div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="header-cell">
+    {{ columna.titulo }}
+  </div>
+
+  <div class="section-title-cell">
+    <div class="section-title-content">Valor de apuestas</div>
+    <div class="edit-actions">
+      <button mat-icon-button *ngIf="!modoEdicion" (click)="editar.emit()"
+        matTooltip="Editar"><mat-icon>edit</mat-icon></button>
+      <ng-container *ngIf="modoEdicion">
+        <button mat-icon-button (click)="guardar.emit()" matTooltip="Guardar Cambios"><mat-icon
+            class="icon-save">check_circle</mat-icon></button>
+        <button mat-icon-button (click)="cancelar.emit()" matTooltip="Cancelar"><mat-icon
+            class="icon-cancel">cancel</mat-icon></button>
+      </ng-container>
+    </div>
+  </div>
+  <div class="label-cell subtitle-row"></div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell subtitle-row">
+
+    <div *ngIf="columna.titulo === 'Tradicional'" class="sub-column-container">
+
+      <div *ngFor="let subCol of columna.subColumnas; let i = index" class="input-wrapper" [class.divider-left]="i > 0">
+        <h4>{{ subCol.titulo }}</h4>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="label-cell fila-editable"></div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-editable">
+    <div class="sub-column-container">
+      <div *ngIf="columna.titulo === 'Tradicional'; else regularValorApuesta" class="sub-column-item">
+        <mat-form-field><input matInput [value]="columna.subColumnas[0].valorApuesta | currency:'ARS':'$':'1.0-0'"
+            [readonly]="!modoEdicion"></mat-form-field>
+      </div>
+      <ng-template #regularValorApuesta>
+        <div *ngFor="let subCol of columna.subColumnas" class="sub-column-item">
+          <mat-form-field><input matInput [value]="subCol.valorApuesta | currency:'ARS':'$':'1.0-0'"
+              [readonly]="!modoEdicion"></mat-form-field>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="section-title-cell">Mínimo Asegurado</div>
+  <ng-container
+    *ngFor="let minimoAsegurado of parametros.columnasVisuales[0].subColumnas[0].minimosAsegurados; let isFirst = first">
+    <div class="label-cell fila-editable">{{  minimoAsegurado.nombre }}</div>
+    <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-editable">
+      <div class="sub-column-container">
+        <div *ngFor="let subCol of columna.subColumnas; let i = index" class="sub-column-item"
+          [class.divider-left]="columna.titulo === 'Tradicional' && i > 0">
+          <div *ngIf="getMinimoAseguradoMonto(subCol,  minimoAsegurado.nombre) as montoObj">
+            <mat-form-field *ngIf="columna.titulo !== 'Siempre Sale'">
+              <input matInput [value]="montoObj.monto | currency:'ARS':'$':'1.0-0'" [readonly]="!modoEdicion">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <div class="section-title-cell fila-no-editable">Recaudación Nominal</div>
+  <div class="label-cell fila-no-editable"></div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-no-editable">
+    <div class="sub-column-container">
+      <div *ngIf="columna.titulo === 'Tradicional'; else regularRecaudacion" class="sub-column-item">
+        <mat-form-field><input matInput [value]="(columna.subColumnas[0].recaudacionNominal || 0) + '%'"
+            readonly></mat-form-field>
+      </div>
+      <ng-template #regularRecaudacion>
+        <div *ngFor="let subCol of columna.subColumnas" class="sub-column-item">
+          <mat-form-field><input matInput [value]="(subCol.recaudacionNominal || 0) + '%'" readonly></mat-form-field>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="section-title-cell fila-no-editable">Distribución a Premios</div>
+  <div class="label-cell fila-no-editable">Recaudación</div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-no-editable">
+    <div class="sub-column-container">
+      <div *ngFor="let subCol of columna.subColumnas; let i = index" class="sub-column-item"
+        [class.divider-left]="columna.titulo === 'Tradicional' && i > 0">
+        <mat-form-field><input matInput [value]="(subCol.distribucionRecaudacion || 0) + '%'" readonly></mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="label-cell fila-no-editable">Premios</div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-no-editable">
+    <div class="sub-column-container">
+      <div *ngFor="let subCol of columna.subColumnas; let i = index" class="sub-column-item"
+        [class.divider-left]="columna.titulo === 'Tradicional' && i > 0">
+        <mat-form-field><input matInput [value]="(subCol.distribucionPremios || 0) + '%'" readonly></mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="label-cell fila-no-editable">Reserva</div>
+  <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-no-editable">
+    <div class="sub-column-container">
+      <div *ngFor="let subCol of columna.subColumnas; let i = index" class="sub-column-item"
+        [class.divider-left]="columna.titulo === 'Tradicional' && i > 0">
+        <mat-form-field><input matInput [value]="(subCol.distribucionReserva || 0) + '%'" readonly></mat-form-field>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title-cell fila-no-editable">Por premio</div>
+  <ng-container *ngFor="let premio of parametros.columnasVisuales[0].subColumnas[0].premios">
+    <div class="label-cell fila-no-editable">{{ premio.nombre }}</div>
+    <div *ngFor="let columna of parametros.columnasVisuales" class="data-cell fila-no-editable">
+      <div class="sub-column-container">
+        <div *ngFor="let subCol of columna.subColumnas; let i = index" class="sub-column-item"
+          [class.divider-left]="columna.titulo === 'Tradicional' && i > 0">
+          <div *ngIf="getPremioPorcentaje(subCol, premio.nombre) as porcentaje">
+            <mat-form-field
+              *ngIf="premio.nombre.toLowerCase() !== 'estímulo' || columna.titulo !== 'Siempre Sale'">
+              <input matInput [value]="porcentaje + '%'" readonly>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+</div>

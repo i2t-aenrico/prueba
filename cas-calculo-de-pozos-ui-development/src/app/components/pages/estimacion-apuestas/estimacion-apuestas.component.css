@@ -1,0 +1,104 @@
+mat-panel-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bolder;
+  width: 100%;
+  column-gap: 10px;
+  font-size: 17px !important;
+  font-weight: 500 !important;
+}
+.titulo-centrado {
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+  align-items: center;
+  margin-top: 12px;
+}
+.container-table {
+  display: flex;
+  justify-content: center;
+  width: 80%;
+  margin: 0 auto;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tabla {
+  border-collapse: collapse;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.tabla .mat-mdc-row:hover {
+  background: linear-gradient(to right, rgba(255, 103, 0, 0.05), transparent);
+}
+table {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+.mat-table-header-gradient th {
+  background: none !important;
+  border: none !important;
+}
+th {
+  font-weight: 700 !important;
+  font-size: 13px;
+  padding: 14px 20px;
+}
+td {
+  padding: 16px 20px;
+  font-weight: 400 !important;
+  font-size: 15px;
+}
+.nro-sorteo {
+  font-weight: 600 !important;
+}
+.apuestas {
+  background: linear-gradient(90deg, #ff6700, #c5191a);
+  -webkit-background-clip: text;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: transparent;
+}
+.container-apuesta {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  background-color: white;
+  flex-direction: column;
+}
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 38px;
+  flex-direction: column;
+}
+mat-form-field {
+  width: 100%;
+  max-width: 300px;
+}
+mat-label {
+  font-size: 21px;
+}
+.mat-mdc-form-field-input-control {
+  color: #ff6700 !important;
+  font-weight: 700 !important;
+}
+.container-buttons-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.container-buttons {
+  width: 1400px;
+  display: flex;
+  justify-content: space-between;
+}

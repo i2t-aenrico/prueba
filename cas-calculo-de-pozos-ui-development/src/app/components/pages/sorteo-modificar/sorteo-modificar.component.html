@@ -1,0 +1,87 @@
+<div class="titulo-pagina" *ngIf="loading">
+    <mat-expansion-panel [expanded]="true" [disabled]="true" style="margin-top: 10px">
+
+        <mat-expansion-panel-header>
+
+        </mat-expansion-panel-header>
+        <form [formGroup]="forma" novalidate="novalidate">
+            <div class="row" style="margin-top: 12px;">
+                <div class="col s8 m6 l2" style="padding-left: 0px;">
+                    <mat-form-field appearance="outline" floatLabel="always">
+                        <mat-label>Escribano</mat-label>
+                        <input matInput formControlName="escribano" readonly>
+
+                        <button *ngIf="forma.get('escribano')?.value === ''" mat-icon-button matSuffix
+                            matTooltip="Escribano requerido. Diríjase a la sección Configuracion de Autoridades y asígnelo."
+                            matTooltipPosition="above" disableRipple class="tooltip-icon">
+                            <mat-icon>info</mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+                <div class="col s8 m6 l2">
+                    <mat-form-field appearance="outline" floatLabel="always">
+                        <mat-label>Inicio de fiscalización</mat-label>
+                        <input matInput type="text" placeholder="HH:mm" formControlName="horaInicioFiscalizacion"
+                            (input)="formatearHora($event, 'horaInicioFiscalizacion')" />
+                    </mat-form-field>
+                </div>
+                <div class="col s8 m6 l2">
+                    <mat-form-field appearance="outline" floatLabel="always">
+                        <mat-label>Inicio del sorteo</mat-label>
+                        <input matInput placeholder="HH:mm" type="text" formControlName="horaInicioSorteo"
+                            (input)="formatearHora($event, 'horaInicioSorteo')" />
+                    </mat-form-field>
+                </div>
+                <div class="col s8 m6 l2">
+                    <mat-form-field appearance="outline" floatLabel="always">
+                        <mat-label>Finalización</mat-label>
+                        <input matInput placeholder="HH:mm" type="text" formControlName="horaFinalizacion"
+                            (input)="formatearHora($event, 'horaFinalizacion')" />
+                    </mat-form-field>
+                </div>
+
+                <div class="col s8 m6 l2" style="padding-right: 0px;">
+                    <mat-form-field appearance="outline" floatLabel="always">
+                        <mat-label>Fecha prescripcion del sorteo</mat-label>
+                        <input matInput formControlName="fechaPrescripcion" placeholder="" readonly />
+                    </mat-form-field>
+                </div>
+                <div class="col s8 m6 l2" style="padding-right: 0px;">
+                    <mat-form-field appearance="outline" floatLabel="always" >
+                        <mat-label>Código MD5</mat-label>
+                        <input matInput formControlName="md5" readonly />
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col s8" style="display: flex; gap: 16px;margin-top: 30px;">
+                <mat-form-field appearance="outline" floatLabel="always" style="width: 100%">
+                    <mat-label>Observaciones</mat-label>
+                    <textarea matInput placeholder="" formControlName="observaciones"></textarea>
+                </mat-form-field>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <button class="mine-btnbig" [disabled]="!habilitarActualizar || actaConfirmada"
+                    (click)="actaSorteoUpdate()" mat-flat-button> ACTUALIZAR ACTA</button>
+
+            </div>
+        </form>
+
+    </mat-expansion-panel>
+    <div class="col s12 m12 l12 btn-inferior">
+        <button class="mine-btnbig" [routerLink]="'/menu'" mat-flat-button>SALIR</button>
+
+        <button class="mine-btnbig" *ngIf="mostrarConfirmar && !this.forma.invalid" (click)="abrirModalPublicacion()" mat-flat-button
+            [disabled]="!puedeConfirmar">PUBLICAR EXTRACTO</button>
+
+        <button *ngIf="mostrarPrevisualizar && !actaConfirmada" class="mine-btnbig" (click)="mostrarReporte()"
+            mat-flat-button>
+            PREVISUALIZAR
+        </button>
+    </div>
+</div>
+<div class="sin-sorteo" *ngIf="!loading">
+    <h2 style="width: 100%; text-align: center;">{{ mensaje }}</h2>
+    <app-loading [titulo]="'Reintentando'"></app-loading>
+</div>
+<button *ngIf="!loading" class="boton mine-btnbig" style="display: block; margin: 20px auto;" [routerLink]="'/menu'"
+    mat-flat-button>SALIR</button>

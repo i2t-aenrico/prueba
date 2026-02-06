@@ -1,0 +1,22 @@
+<div>
+  <mat-accordion>
+    <mat-expansion-panel *ngFor="let grupo of menuFiltrado">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          {{ grupo.nombre }}
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <section class="cards">
+        <div *ngFor="let opcion of grupo.items">
+          <mat-card class="mat-card" style="padding: 1em" (click)="navegar(opcion.menuURL, opcion.menuDescripcion, opcion.funcionID)">
+            <mat-card-header class="mat-header">
+              <mat-card-title><b>{{ opcion.menuNombre }}</b></mat-card-title>
+              <mat-card-subtitle>{{ opcion.menuDescripcion }}</mat-card-subtitle>
+            </mat-card-header>
+          </mat-card>
+        </div>
+      </section>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>

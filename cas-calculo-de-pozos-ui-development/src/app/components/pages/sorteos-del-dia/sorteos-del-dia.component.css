@@ -1,0 +1,147 @@
+:host {
+  display: block;
+}
+mat-expansion-panel{
+    background-color:  #f2f2f2;
+}
+.mat-expansion-panel-header:not([aria-disabled="true"]):hover,
+.mat-expansion-panel-header:not([aria-disabled="true"]):focus,
+.mat-expansion-panel-header.mat-expanded:hover,
+.mat-expansion-panel-header.mat-expanded:focus {
+  background: linear-gradient(to right,
+    #c5191a 0%,
+    #ff6700 50%,
+    #c5191a 100%) !important;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 50px 16px;
+  /* background: #524a5e;  */
+  color: #fff;
+  /* height: 300px; */
+  /* border-bottom:1px solid #4a4355; */
+}
+.title {
+  flex: 1;
+  text-align: center;
+  margin: 19px;
+  font-size: 3.8rem;
+  font-weight: 600;
+}
+.content {
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+.contenedor-blanco{
+  width: 89%;
+  padding:20px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 2rem;
+}
+.table-card {
+  width: 100%;
+  border-radius: 1.5rem
+}
+.tabla {
+  border-collapse: collapse;
+  /* border: 1px solid #a7a7a7; */
+  /* border-radius: 6px; */
+  overflow: hidden;
+  background: #fff;
+  border-radius: 1.5rem;
+}
+th{
+    font-size: 31px;
+    font-family: 'Inter', sans-serif!important;
+    font-weight: 700!important;
+    padding: 15px 20px;
+}
+td{
+    font-size: 30px;
+    font-family: 'Inter', sans-serif!important;
+    font-weight: 400!important;
+    border-bottom: 1px solid #ff6700;
+}
+tr{
+    border-bottom: inherit;
+}
+.acciones {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+/* columnas (si querés alinear) */
+/* .juego {
+  width: 55%;
+}
+.nro {
+  width: 20%;
+  text-align: left;
+}
+.hora {
+  width: 25%;
+} */
+.mat-column-logo{
+  width: 7%;
+}
+
+
+.columna45 .mat-column-juegodesc {
+  width: 45%;
+}
+
+.columna25 .mat-column-juegodesc {
+  width: 15%;
+}
+.mat-column-juegodesc{
+  width: 45%;
+  font-family: 'Inter', sans-serif!important;
+  font-weight: 700!important;
+}
+
+.columna45 .mat-column-nroSorteo{
+  width: 20%;
+}
+.columna25 .mat-column-nroSorteo{
+  width: 15%;
+}
+.columna45 .mat-column-fecha{
+  width: 15%;
+}
+.columna25 .mat-column-fecha{
+  width: 15%;
+}
+
+.columna45 .mat-column-hora{
+  width: 10%;
+  padding-right: 0.75rem;
+}
+
+.columna25 .mat-column-hora{
+  width: 15%;
+  padding-right: 0.75rem;
+}
+
+.img-logo-poceada{
+  width: 80%;
+  height: 10%!important;
+}
+
+.img-logo-qb{
+  border-radius: 50%;
+  height: 64px!important;
+  width: 64px!important;
+}
+.logo{
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+
+

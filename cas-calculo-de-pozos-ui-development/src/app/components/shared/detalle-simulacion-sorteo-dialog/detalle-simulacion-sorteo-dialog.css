@@ -1,0 +1,154 @@
+
+.dialog-detalle-escenario {
+  width: 100%;
+  max-height: 98vh;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0;
+}
+
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  color: white;
+}
+
+.dialog-header mat-icon {
+  font-size: 26px;
+}
+
+.dialog-title {
+  flex-grow: 1;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+
+.dialog-close {
+  cursor: pointer;
+  font-size: 22px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  border-radius: 50%;
+}
+
+.dialog-close:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.dialog-content {
+  padding: 20px 21px;
+}
+
+.pozo-total-card {
+  border: 2px solid #ffe0c2;
+  padding: 16px;
+  border-radius: 14px;
+  text-align: center;
+  background: #fff7f1;
+}
+
+.pozo-total-card-title {
+  font-size: 15px;
+  color: #7a7a7a;
+  margin-bottom: 2px;
+}
+
+.pozo-total-card-value {
+  font-size: 28px !important;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 2.5px;
+}
+
+
+.section-title {
+  margin-top: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #7a7a7a;
+}
+
+p,
+h3 {
+  padding: 0;
+  margin: 0;
+}
+
+.pozo-item-card {
+  border: 2px solid #efefef;
+  background-color: white;
+  padding: 8px 0px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pozo-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pozo-dot {
+  width: 10px;
+  height: 10px;
+  background: #ff6a00;
+  border-radius: 50%;
+}
+
+.pozo-item-title {
+  font-size: 14px;
+}
+p {
+  white-space: nowrap;
+}
+
+.pozo-item-value {
+  font-weight: 600;
+  color: #ff6700;
+  text-align: end;
+  font-size: 18px;
+}
+
+.modalidades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.modalidad-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background-color: #fff7f1;
+  border: 2px solid #ffe0c2;
+  border-radius: 14px;
+}
+
+.modalidad-titulo {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 8px 0;
+  color: #333;
+  text-align: center;
+}
+
+.division-premios-container {
+  margin-top: 16px;
+}

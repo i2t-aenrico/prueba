@@ -1,0 +1,74 @@
+/* .contenedor-principal{
+    width: 800px;
+    height: 900px;
+}
+
+.extracciones{
+    display: flex;
+    justify-content: center;
+}
+
+.botones{
+    display: flex;
+    justify-content: space-between;
+    
+}
+.input{
+    border: 1px solid black;
+    width: 20px;
+    height: 20px;
+    text-align: center;
+} */
+
+mat-dialog-content {
+  font-size: 13px;
+  max-height: 400px;
+  overflow: auto;
+}
+
+.extraccion-card {
+  margin-bottom: 10px;   /* menos espacio entre cards */
+  padding: 8px 10px;     /* menos padding interno */
+  border-radius: 8px;    /* esquinas más chicas */
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+}
+
+.titulo-extraccion {
+  margin: 0 0 6px 0;     /* menos separación abajo */
+  font-size: 14px;       /* más chico */
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+.inputs-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;              /* menos espacio entre inputs */
+}
+
+.input-field {
+  flex: 1 1 90px;
+  min-width: 80px;
+  margin: 0;             /* sin margen extra */
+}
+
+.input-field.mat-form-field {
+  padding: 0;            /* quita padding extra */
+  margin-bottom: -4px;   /* achica más la altura */
+}
+
+.input-field .mat-form-field-wrapper {
+  padding-bottom: 0;     /* compacta todavía más */
+}
+
+.input-field .mat-form-field-flex {
+  padding: 0 6px;        /* menos padding lateral */
+  min-height: 32px;      /* altura más baja del input */
+}
+
+mat-dialog-actions {
+  margin-top: 10px;
+  font-size: initial;    /* botones normales */
+}
+

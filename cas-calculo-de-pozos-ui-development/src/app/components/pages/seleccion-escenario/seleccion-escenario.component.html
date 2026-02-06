@@ -1,0 +1,44 @@
+<mat-expansion-panel [disabled]="true" [expanded]="true">
+    <mat-expansion-panel-header>
+    </mat-expansion-panel-header>
+    <div class="mat-spinner" *ngIf="!loading">
+        <mat-spinner></mat-spinner>
+        <span class="sr-only">{{mensaje}}</span>
+    </div>
+    <div class="contenido" *ngIf="loading && this.modalidadesParaLista.length>0">
+        <div class="recuadro">
+            <h2 class="font-inter-black" style="color:#494963 ;">MARCAR LOS SORTEOS PREMIADOS</h2>
+            <div class="checkboxes">
+                <ul>
+                    <ng-container *ngFor="let mod of modalidadesParaLista">
+                        <li
+                            *ngIf="mod.modalidad !== 'SIEMPRE SALE' && mod.modalidad !== 'JUNIOR SIEMPRE SALE' && mod.modalidad !== 'EXTRA'">
+                            <mat-checkbox (change)="calcularMonto(mod,$event)">{{ mod.modalidad }}</mat-checkbox>
+                        </li>
+                    </ng-container>
+                    <br>
+                </ul>
+            </div>
+
+            <div>
+
+                <mat-form-field appearance="outline" class="mi-form-field">
+                    <mat-label>Pozo Vacante</mat-label>
+                    <input matInput disabled type="text" [value]="pozoVacanteRedondeado | currency">
+                </mat-form-field>
+            </div>
+
+        </div>
+        <button mat-flat-button class="font-inter-black boton mine-btnbig" (click)="imprimirEscenarios()" style="margin-top: 20px;white-space: nowrap;width:15%">IMPRIMIR ESCENARIOS</button>
+    </div>
+    <ng-container *ngIf="this.modalidadesParaLista.length<=0">
+        <h2 style="text-align: center;">No se pudieron obtener los datos para la seleccion de premiados</h2>
+    </ng-container>
+
+
+</mat-expansion-panel>
+<div class="row row-mt-mb">
+    <div class="col s12 m12 l12 conteiner-buttons">
+        <button mat-flat-button class="font-inter-black boton mine-btnbig" routerLink="/menu">SALIR</button>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+#navbar {
+    display: flex;
+    background-color: #f5f5f5;
+    padding: 0 20px;
+    min-height: 60px;
+    color: #fff;
+    box-shadow: 0 0px 5px rgba(0,0,0,0.4);
+    z-index: 1000;
+  }
+  
+  #navbarlogo {
+    display: flex;
+    align-items: center;
+  }
+  
+  #navbarlogo a {
+    color: #7a7a7a;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  
+  #navbarlogo .material-icons {
+    font-size: 24px;
+    margin-right: 8px;
+  }
+  
+  #navbarlogo .version {
+    font-size: 14px;
+    font-style: italic;
+  }
+  
+  #navinfo {
+    flex-grow: 1;
+    text-align: center;
+  }
+  
+  #navinfo p {
+    margin: 0;
+    font-size: 27px;
+    color: #ff6700
+  }
+
+  .spacer-flex-grow {
+    flex-grow: 1;
+  }
+
+  .version{
+    color: #7a7a7a;
+  }
+  
+  #navactions {
+    display: flex;
+    align-items: center;
+  }
+  
+  #navactions .username {
+    margin-right: 20px;
+    font-size: 14px;
+  }
+  
+  .logout-button {
+    background-color: #dc3545;
+    color: #fff;
+  }
+  
+  .logout-button:hover {
+    background-color: #c82333;
+  }
+
+.usuario-info {
+  color: #ff6700;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.usuario-info div > div {
+  font-size: 14px;
+  line-height: 1.2;
+}

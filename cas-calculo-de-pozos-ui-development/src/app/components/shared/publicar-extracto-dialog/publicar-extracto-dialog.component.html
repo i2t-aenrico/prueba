@@ -1,0 +1,44 @@
+<div class="modal-contenedor-confirmacion">
+
+  <div class="modal-encabezado-gradiente">
+    <div class="modal-encabezado-contenido">
+      
+      <div class="modal-titulo-grupo">
+        <h2 mat-dialog-title class="font-inter-black modal-titulo">{{ data.titulo }}</h2>
+      </div>
+
+    </div>
+  </div>
+
+  <div mat-dialog-content class="modal-cuerpo">
+    
+    <p class="font-inter-black modal-mensaje-detalle">
+      {{ data.mensajeDetalle }}
+    </p>
+
+    <div class="modal-info-destacada">
+      <span class="font-inter-black info-etiqueta">JUEGO</span>
+      <p class="font-inter-black info-valor">{{ data.juegoDesc }}</p>
+      
+      <span class="font-inter-black info-etiqueta">SORTEO N° / FECHA</span>
+      <p class="font-inter-black info-valor">{{ data.nrosorteo }} / {{ data.fecha | date:'dd-MM-yyyy' }}</p>
+    </div>
+
+    <div mat-dialog-actions align="end" class="modal-acciones">
+    
+      <button mat-stroked-button
+              class="boton-accion-secundario"
+              (click)="cerrar(2)">
+        Cancelar
+      </button>
+
+      <button mat-flat-button
+              class="boton-accion-primario"
+              (click)="cerrar(1)">
+        Confirmar
+      </button>
+    </div>
+  </div>
+
+  
+</div>

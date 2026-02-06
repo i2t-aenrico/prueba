@@ -1,0 +1,21 @@
+<div class="page mat-table-header-gradient">
+  <!-- Primer div -->
+  <div class="pozo-estimado contenedor font-inter-black">
+    POZO ESTIMADO
+  </div>
+
+  <!-- Segundo div -->
+  <div class="proximo-sorteo contenedor">
+    <div class="titulo font-inter-black">¡PRÓXIMO SORTEO!</div>
+    <div class="fecha font-inter-black">{{this.fechaProximoSorteo}}</div>
+  </div>
+
+  <!-- Tercer div -->
+  <div class="pozo-info contenedor">
+    <img *ngIf="rutaLogo" [src]="rutaLogo" alt="" class="logo">
+    <div class="pozo-texto">
+      <div class="pozo-titulo font-inter-black">POZO ESTIMADO</div>
+      <div class="pozo-monto font-inter-black"> {{ pozoEstimado | currency:'ARS':'symbol':'1.0-0':'es-AR'  }}</div>
+    </div>
+  </div>
+</div>

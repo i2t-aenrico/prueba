@@ -1,0 +1,53 @@
+<div style="max-height: 70vh;
+            min-height: 10vh;
+            max-width: 70vw;
+            min-width: 30vw;"
+            (keydown)="onKeyDown($event)">
+
+  <div>
+    <div style="display: flex; align-items: center;">
+      <mat-icon *ngIf="data.encabezado.icon" mat-list-icon
+                style="margin: 5px 0px 0px 25px">{{ data.encabezado.icon }}</mat-icon>
+      <h2 *ngIf="data.encabezado.titulo" mat-dialog-title
+          style="padding: 0px !important; margin-left: 20px">{{ data.encabezado.titulo }}</h2>
+    </div>
+
+    <p *ngIf="data.encabezado.mensaje" style="margin-left: 25px">{{ data.encabezado.mensaje }}</p>
+  </div>
+
+  <div *ngIf="data.contenido && data.contenido.length > 0 && !data.loading">
+    <div mat-dialog-content *ngFor="let contenido of data.contenido" style="padding-top: 0px; padding-bottom: 0px">
+
+      <div style="display: flex; align-items: center; margin-top: 0px; margin-bottom: 5px">
+        <mat-icon *ngIf="contenido.icon" mat-list-icon style="margin: 10px 10px 0px 0px">{{ contenido.icon }}</mat-icon>
+        <h1 *ngIf="contenido.titulo" mat-dialog-title style="padding: 0px !important;">{{ contenido.titulo }}</h1>
+      </div>
+
+      <p *ngFor="let mensaje of contenido.mensaje" style="padding: 0px; margin: 0px">{{ mensaje }}</p>
+    </div>
+  </div>
+
+  <div style=" display: flow-root; margin-top: 10px; text-align: right; margin-right: 15px; padding-bottom: 15px">
+    <button *ngIf="data.buttonName3"
+            mat-stroked-button
+            class="button-secundary"
+            style="text-transform:uppercase"
+            [disabled]="data.disable"
+            [mat-dialog-close]="3">{{data.buttonName3}}</button>
+
+    <button *ngIf="data.buttonName2"
+            mat-stroked-button
+            class="mine-btnbig"
+            style="text-transform:uppercase; margin-left: 10px;"
+            [disabled]="data.disable"
+            [mat-dialog-close]="2">{{data.buttonName2}}</button>
+
+    <button *ngIf="data.buttonName1"
+            mat-stroked-button
+            class="mine-btnbig"
+            style="margin-left: 10px; text-transform:uppercase"
+            [disabled]="data.disable"
+            [mat-dialog-close]="1">{{data.buttonName1}}</button>
+  </div>
+
+</div>

@@ -1,0 +1,22 @@
+<div class="dialog" (keydown)="onKeyDown($event)">
+  <h2 mat-dialog-title align="center">{{ data.primerTitulo || 'Título por defecto' }}</h2>
+  <mat-dialog-content align="center">
+    <ul>
+      <li *ngFor="let modalidad of data.modalidades" style="list-style: none; margin-right: 2.5rem;">
+        {{ modalidad }}
+      </li>
+    </ul>
+  </mat-dialog-content>
+  <h2 mat-dialog-title>{{ data.segundoTitulo || 'Título por defecto' }}</h2>
+  <mat-dialog-content align="center">
+    <p>{{ data.pozo || 'Mensaje por defecto' }}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="center">
+    <button mat-button (click)="_matDialogRef.close(3)">
+      {{ data.cancelText || 'Cancelar' }}
+    </button>
+    <button mat-raised-button color="primary" (click)="_matDialogRef.close(1)">
+      {{ data.confirmText || 'Aceptar'}}
+    </button>
+  </mat-dialog-actions>
+</div>

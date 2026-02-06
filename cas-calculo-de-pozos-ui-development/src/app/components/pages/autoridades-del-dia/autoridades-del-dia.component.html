@@ -1,0 +1,48 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+    <mat-expansion-panel-header class="topbar mat-expansion-panel-header-titulo-principal">
+        <mat-panel-title>
+            <h1 class="title">AUTORIDADES DEL DIA</h1>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+    <div class="content">
+        <div class="contenedor-blanco">
+
+            <div class="mat-spinner" *ngIf="!loading">
+                <mat-spinner></mat-spinner>
+                <span class="sr-only">{{mensaje}}</span>
+            </div>
+
+            <ng-container *ngIf="loading">
+
+
+                <div class="tabla-container">
+                    <table mat-table [dataSource]="dataSourceAut" class="mat-elevation-z0">
+                        <ng-container matColumnDef="autoridad">
+                            <th mat-header-cell *matHeaderCellDef> Autoridad </th>
+                            <td class="celda-autoridad" mat-cell *matCellDef="let element"> {{element.autoridad}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="cargo">
+                            <th mat-header-cell *matHeaderCellDef> Cargo </th>
+                            <td class="celda-cargo" mat-cell *matCellDef="let element"> {{element.cargo}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="icono">
+                            <th mat-header-cell *matHeaderCellDef> </th>
+                            <td mat-cell *matCellDef="let element"> <mat-icon [style.color]="'red'"
+                                    (click)="eliminarAut(element)">delete</mat-icon></td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedColumnsAut" class="mat-table-header-gradient">
+                        </tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumnsAut;"></tr>
+                    </table>
+                </div>
+
+                <button mat-raised-button (click)="abrirDialogoEmpleadosDisponibles()" id="button">+ Agregar
+                    autoridad</button>
+            </ng-container>
+        </div>
+    </div>
+
+    <button class="mine-btnbig" mat-flat-button type="button" routerLink="/menu">SALIR</button>
+
+</mat-expansion-panel>

@@ -1,0 +1,37 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+  <mat-expansion-panel-header class="topbar mat-expansion-panel-header-titulo-principal">
+    <h1 class="title">PARÁMETROS DEL SORTEO</h1>
+  </mat-expansion-panel-header>
+  <div class="content">
+    <div class="contenedor-blanco">
+      <div *ngIf="loading" style="display: flex;justify-content: center;flex-direction: column; align-items: center;">
+        <mat-spinner></mat-spinner>
+        <span class="sr-only">Cargando parámetros...</span>
+      </div>
+      <div *ngIf="!loading && !parametros?.columnasVisuales?.length" style="text-align: center;">
+        <span colspan="3">
+          No hay parámetros para mostrar
+        </span>
+      </div>
+      <div *ngIf="!loading && parametros" [class.modo-edicion]="modoEdicion">
+
+        <div [ngSwitch]="parametros.producto.toLowerCase().includes('brinco')">
+
+          <app-parametros-brinco *ngSwitchCase="true" [parametros]="parametros" [modoEdicion]="modoEdicion"
+            (guardar)="guardarCambios()" (cancelar)="cancelarEdicion()" (editar)="activarModoEdicion()">
+          </app-parametros-brinco>
+
+          <app-parametros-quini *ngSwitchCase="false" [parametros]="parametros" [modoEdicion]="modoEdicion"
+            (guardar)="guardarCambios()" (cancelar)="cancelarEdicion()" (editar)="activarModoEdicion()">
+          </app-parametros-quini>
+
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+  <div class="actions-container">
+    <button mat-flat-button class="mine-btnbig" (click)="volver()">VOLVER</button>
+  </div>
+</mat-expansion-panel>

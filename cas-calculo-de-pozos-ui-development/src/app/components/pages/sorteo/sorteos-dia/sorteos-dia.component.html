@@ -1,0 +1,119 @@
+<div *ngIf="iniciandoSorteo" class="sorteo-overlay">
+  <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  <p style="margin-top: 16px">{{ mensajeSorteo }}</p>
+</div>
+
+
+<mat-expansion-panel [expanded]="true" [disabled]="true" style="margin-top: 10px">
+  <mat-expansion-panel-header>
+    <mat-panel-title class="titulo-centrado">
+      <h2 *ngIf="!forma.controls['incluyeFinalizados'].value">Inicio de Sorteo</h2>
+      <h2 *ngIf="forma.controls['incluyeFinalizados'].value">Sorteos Anteriores</h2>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+  <form [formGroup]="forma" novalidate="novalidate">
+    <div class="col" style="margin-top: 12px">
+      <div class="col s8 m6 l2" style="display: flex; gap: 16px;">
+        <mat-form-field appearance="outline" floatLabel="always">
+          <mat-label>Producto</mat-label>
+          <input matInput placeholder="" formControlName="producto" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" floatLabel="always">
+          <mat-label>Sorteo</mat-label>
+          <input matInput placeholder="" formControlName="sorteo" />
+        </mat-form-field>
+           <button mat-flat-button class="mine-btnbig" (click)="aplicarFiltros()">
+          <i class="material-icons" style="font-size: 20px">search</i>
+        </button>
+      </div>
+
+      <div class="container-table" style="margin-top: 10px">
+        <table *ngIf="!loading" mat-table [dataSource]="dataSource" class="tabla">
+
+          <!-- Producto -->
+          <ng-container matColumnDef="juego">
+            <th mat-header-cell *matHeaderCellDef class="font-inter-black">Producto</th>
+            <td mat-cell *matCellDef="let element">
+              {{ element.juegodesc }}
+            </td>
+          </ng-container>
+
+          <!-- Sorteo -->
+          <ng-container matColumnDef="nro">
+            <th class="columna-numero" mat-header-cell *matHeaderCellDef>
+              Sorteo
+            </th>
+            <td class="columna-numero" mat-cell *matCellDef="let element">
+              {{ element.nroSorteo }}
+            </td>
+          </ng-container>
+
+          <!-- Fecha/Hora-->
+          <ng-container matColumnDef="hora">
+            <th class="columna-numero" mat-header-cell *matHeaderCellDef>
+              Fecha/Hora
+            </th>
+            <td mat-cell class="columna-numero" *matCellDef="let element">
+              {{ element.fecha_display }}
+            </td>
+          </ng-container>
+
+          <!-- Estado -->
+          <ng-container matColumnDef="estado">
+            <th class="celda-estado" mat-header-cell *matHeaderCellDef>
+              Estado
+            </th>
+            <td class="celda-estado" mat-cell *matCellDef="let element">
+              {{ element.estado_largo_sorteo }}
+              </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acción</th>
+            <td mat-cell *matCellDef="let element; let i = index">
+
+              <!-- INICIAR -->
+              <button
+                *ngIf="mostrarBotonIniciar(element, i)"
+                mat-flat-button
+                class="mine-btnbig"
+                (click)="iniciarSorteo(element)"
+                [disabled]="iniciandoSorteo"
+              >
+                INICIAR
+              </button>
+
+              <!-- IMPRIMIR ACTA -->
+              <button
+                *ngIf="mostrarBotonImprimir(element)"
+                mat-flat-button
+                class="mine-btnbig"
+                (click)="imprimirActa(element)"
+              >
+                IMPRIMIR ACTA
+              </button>
+
+              <!-- DESPUBLICAR EXTRACTO -->
+               <button *ngIf="element.sorteado == '9'"
+                mat-flat-button
+                class="boton-despublicar"
+                (click)="$event.stopPropagation(); abrirModalDespublicacion(element)">
+                Despublicar
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns;" class="mat-table-header-gradient"></tr>
+          <tr mat-row
+           
+            *matRowDef="let row; columns: displayedColumns;"
+          ></tr>
+        </table>
+        <h6 *ngIf="!loading && dataSource?.length === 0" style="text-align: center">
+          No hay sorteos para mostrar
+        </h6>
+        <app-loading *ngIf="loading" style="margin-top: 10vh"></app-loading>
+      </div>
+    </div>
+  </form></mat-expansion-panel>
+<button *ngIf="!loading" class="boton mine-btnbig" style="margin-top: 10px;"[routerLink]="'/menu'" mat-flat-button>SALIR</button>

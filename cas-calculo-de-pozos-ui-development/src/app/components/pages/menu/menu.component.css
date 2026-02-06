@@ -1,0 +1,66 @@
+.mat-card{
+    width: 300px;
+    /* max-width:200px; */
+    min-width: 200px;
+    margin: 0.5em;
+    flex: 20%;
+    min-height: fit-content;
+    height: 180px;
+    transition: all 0.3s ease;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: stretch !important;
+ }
+  
+ .mat-card:hover{
+    cursor: pointer;
+    color: white;
+    background-color: #ff8c7f;
+    transition: background-color color 0.2s ease;
+ }
+
+.mat-form-field {
+  display: flex;
+  justify-content: left;
+  flex-direction: column;
+  border-top: 0px;
+}
+
+.mat-form-actions {
+   display: flex;
+   justify-content: left;
+   flex-direction: column;
+   padding: 0px;
+   border-top: 0px;
+ }
+
+ .button-row {
+   display: table-cell;
+ }
+
+ #titulo {
+  position: relative;
+  font-weight: bold;
+  vertical-align: middle;
+  font-family: Roboto,"Helvetica Neue",sans-serif;
+ }
+ #titulo:hover{
+  transform: scale(1.05);
+  cursor: pointer!important;
+  }
+
+  .img{
+    height: 30px;
+    align-content: stretch !important;
+  }
+
+  .imgmenu{
+    margin-left: -15px;
+    float: left;
+    height: 50px;
+    ;
+    align-content: stretch !important;
+  }

@@ -1,0 +1,64 @@
+<mat-toolbar id='navbar'>
+  <div id='navbarlogo'>
+    <a *ngIf="usuario" matTooltip="Volver al menú" (click)="backToMenu()">
+      <img class="logo" [src]="logo">
+    </a>
+    <img *ngIf="!usuario" class="logo" [src]="logo">
+  </div>
+  <div id="navinfo" *ngIf="usuario && !(router.url.includes('sorteos-del-dia') || router.url.includes('sorteo-iniciado') || router.url.includes('premios-en-juego') || router.url.includes('resultado') || router.url.includes('pozo-estimado') || router.url.includes('simulacion-escenarios'))">
+    <ng-container *ngIf="haySorteo; else sinSorteo">
+      <p>
+        <span style="font-weight: bold">{{ producto }}</span> - Sorteo N° {{ juego }} - {{ fechaJuego }}
+        <i class="material-icons"
+          style="color: #ff6700; margin-left: 10px; cursor: pointer;"
+          matTooltip="Seleccionar Sorteo"
+          [matMenuTriggerFor]="menuSorteo"
+        >
+          expand_more
+        </i>
+      </p>
+    </ng-container>
+
+    <ng-template #sinSorteo>
+      <p style="font-weight: bold; margin: 0;">
+        No hay sorteos pendientes
+      </p>
+    </ng-template>
+  </div>
+
+
+  <!-- <div id="navinfo" *ngIf="usuario && haySorteo && (router.url.includes('sorteo-iniciado') || router.url.includes('premios-en-juego') 
+  || router.url.includes('resultado') || router.url.includes('pozo-estimado') )">
+      <p style="margin-right: 200px;">
+        <span style="font-weight: bold">{{producto}}</span> - Sorteo N° {{juego}}
+      </p>
+  </div> -->
+    <div *ngIf="router.url.includes('simulacion-escenarios')" class="spacer-flex-grow"></div>
+
+  <div class="usuario-info" *ngIf="usuario && haySorteo && !(router.url.includes('sorteos-del-dia') || router.url.includes('sorteo-iniciado') 
+  || router.url.includes('premios-en-juego')|| router.url.includes('resultado') || router.url.includes('pozo-estimado') )">
+    <div>
+      <div>{{usuario}}</div>
+      <div>{{cargo}}</div>
+    </div>
+  </div>
+  <div id='navactions' *ngIf="usuario && !(router.url.includes('sorteos-del-dia') || router.url.includes('sorteo-iniciado') 
+  || router.url.includes('premios-en-juego')|| router.url.includes('resultado') || router.url.includes('pozo-estimado'))">
+    <i class="material-icons" style="color: #494963; margin-right: 10px; cursor: pointer;" matTooltip="Editar Perfil">person</i>
+    <i class="material-icons" style="color: #494963;  margin-right: 10px;" matTooltip='Cambiar Contraseña'>lock_reset</i>
+    <i class="material-icons" style="color: #494963;" matTooltip='Cerrar Sesión' (click)="cerrarSesion()">logout</i>
+  </div>
+
+
+  <mat-menu #menuSorteo="matMenu" yPosition="below" xPosition="before" panelClass="menu-ancho-custom">
+    <ng-container *ngIf="sorteos.length > 0; else sinSorteos">
+      <button mat-menu-item *ngFor="let s of sorteos" (click)="seleccionarSorteo(s)">
+        {{ s.juegoDesc }} - Sorteo N° {{ s.nrosorteo }} - {{ s.fecha_completa_display }}
+      </button>
+      </ng-container>
+    <ng-template #sinSorteos>
+      <span class="mensaje-sin-sorteos">No hay sorteos disponibles</span>
+    </ng-template>
+  </mat-menu>
+ 
+</mat-toolbar>

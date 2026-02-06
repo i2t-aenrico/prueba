@@ -1,0 +1,34 @@
+<mat-expansion-panel [expanded]=true [disabled]=true style="margin-top:10px;" *ngIf="!loading">
+  <mat-expansion-panel-header>
+    <mat-panel-title>LOGIN</mat-panel-title>
+  </mat-expansion-panel-header>
+
+<form [formGroup]="formulario" novalidate="novalidate">
+
+  <div class="row" style="margin-top:15px; margin-bottom:0px !important;">
+    <div class="col s6 m6 l3">
+      <mat-form-field appearance="outline" floatLabel="always" style="width:100%;">
+        <mat-label>Usuario</mat-label>
+        <input matInput placeholder="Ingrese su usuario" formControlName="usuario">
+      </mat-form-field>
+    </div>
+    <div class="col s6 m6 l3">
+      <mat-form-field appearance="outline" floatLabel="always" style="width:100%;">
+        <mat-label>Contraseña</mat-label>
+        <input matInput placeholder="Ingrese su contraseña" [type]="hide ? 'password' : 'text'" formControlName="password">
+        <mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row" style="margin-top:5px; ">
+    <button (click)="acceder()" class="mine-btnbig" mat-flat-button>
+      INGRESAR
+    </button>
+   <button style="margin:25px;" class="mine-btnbig" mat-flat-button>
+      Olvido contraseña
+    </button>
+
+   </div>
+</form>
+</mat-expansion-panel>
+<app-loading *ngIf="loading" [titulo]="'Iniciando sesión...'"></app-loading>

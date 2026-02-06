@@ -1,0 +1,91 @@
+.contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding-top: 15px;
+}
+.mat-spinner {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+.recuadro {
+  background: white;
+  height: 80%;
+  width: 30%;
+  padding: 14px 12px 0px 12px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 8.08);
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+h2 {
+  font-weight: 600 !important;
+  margin-bottom: 25px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+li {
+  padding: 6px 10px;
+  border: 2px solid #c7c9d1;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+li:hover {
+  border-color: #ff6700;
+  box-shadow: 0 0 6px #ff6700;
+  transform: translateX(3px);
+}
+mat-label {
+  color: black;
+  font-size: 18px;
+}
+mat-checkbox {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+}
+mat-form-field {
+  width: 80%;
+}
+.pozo-vacante {
+  margin-top: 25px;
+  margin-bottom: 60px;
+}
+.mat-mdc-input-element {
+  color: #ff6700 !important;
+  font-weight: bold !important;
+  text-align: center !important;
+}
+.conteiner-buttons {
+  display: flex;
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 300px;
+}
+button {
+  padding: 10px 25px;
+  font-size: 16px;
+  font-weight: 600 !important;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #000000;
+  transition: all 0.2s ease;
+  width: clamp(125px, 13vw, 125px);
+}

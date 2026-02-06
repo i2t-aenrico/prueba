@@ -1,0 +1,60 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+    <mat-expansion-panel-header class="topbar mat-expansion-panel-header-titulo-principal">
+        <h1 class="title font-inter-bold ">SORTEOS DEL DÍA</h1>
+    </mat-expansion-panel-header>
+
+    <div class="content">
+        <div class="contenedor-blanco">
+            <div *ngIf="loading"
+                style="display: flex;justify-content: center;flex-direction: column; align-items: center;">
+                <mat-spinner></mat-spinner>
+                <span class="sr-only">Cargando sorteos...</span>
+            </div>
+
+            <div *ngIf="!loading && !sorteosDelDia?.length">
+                <span colspan="3" style="text-align:center; padding:20px;">
+                    No hay sorteos para mostrar
+                </span>
+            </div>
+
+            <div class="table-card" *ngIf="!loading && sorteosDelDia?.length">
+                <table  mat-table [dataSource]="sorteosDelDia" class="tabla"
+                [class.columna45]="!soloQuiniBrinco"
+                [class.columna25]="soloQuiniBrinco">
+
+                    <ng-container matColumnDef="logo">
+                        <th *matHeaderCellDef></th>
+                        <td mat-cell *matCellDef="let element" class="logo">
+                            <img [ngClass]="element.logo?.includes('Poceada') ? 'img-logo-poceada' : 'img-logo-qb'" [src]="element.logo">
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="juegodesc">
+                        <th *matHeaderCellDef>Juego</th>
+                        <td mat-cell *matCellDef="let element" class="juego"> {{ element.juegodesc}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nroSorteo">
+                        <th *matHeaderCellDef>Sorteo</th>
+                        <td mat-cell *matCellDef="let element" class="sorteo">N° {{ element.nroSorteo }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fecha">
+                        <th *matHeaderCellDef>Fecha</th>
+                        <td mat-cell *matCellDef="let element" class="fecha">{{ element.fecha_completa_display }} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="hora">
+                        <th *matHeaderCellDef>Hora</th>
+                        <td mat-cell *matCellDef="let element" class="hora">{{ element.hora }} </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="mat-table-header-gradient"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</mat-expansion-panel>

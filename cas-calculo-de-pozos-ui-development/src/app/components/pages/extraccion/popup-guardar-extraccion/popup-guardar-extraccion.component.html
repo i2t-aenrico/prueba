@@ -1,0 +1,54 @@
+<!-- <body class="contenedor-principal">
+    <h1>Hay cambios sin guardar:</h1>
+    <div *ngFor="let extraccion of data.extracciones; let indiceExtraccion = index">
+        <h2>{{extraccion.modalidad}}</h2>
+        <div class="extracciones">
+            <div *ngFor="let input of extraccion.inputs; let indiceInput = index" class="input">
+                {{input.valor}} <span *ngIf = "indiceInput != extraccion.inputs.length-1"> - </span>    
+            </div>
+        </div>
+    </div>
+    <div class="botones">
+        <button class="boton mine-btnbig" (click)="guardarExtracciones()" mat-flat-button>Guardar y salir</button>
+        <button class="boton mine-btnbig" (click)="cerrar(false)" mat-flat-button>Cancelar</button>
+        <button class="boton mine-btnbig" (click)="cerrar(true)" mat-flat-button>Salir</button>
+    </div>
+
+    
+</body>
+ -->
+
+ <h1 mat-dialog-title>⚠️ Cambios sin guardar</h1>
+
+<mat-dialog-content>
+  <div
+    *ngFor="let extraccion of data.extracciones; let i = index"
+    class="extraccion-card"
+  >
+    <h2 class="titulo-extraccion">{{ extraccion.modalidad }}</h2>
+
+    <div class="inputs-container">
+      <mat-form-field
+        *ngFor="let input of extraccion.inputs; let j = index"
+        appearance="outline"
+        class="input-field"
+      >
+        <!-- <mat-label>Valor {{ j + 1 }}</mat-label> -->
+        <input matInput [value]="input.valor || ''" disabled />
+      </mat-form-field>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-flat-button color="primary" (click)="guardarExtracciones()">
+    Guardar y salir
+  </button>
+  <button mat-flat-button color="warn" (click)="cerrar(false)">
+    Cancelar
+  </button>
+  <button mat-stroked-button (click)="cerrar(true)">
+    Salir
+  </button>
+</mat-dialog-actions>
+

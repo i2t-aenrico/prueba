@@ -1,0 +1,83 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+    <mat-expansion-panel-header class="mat-expansion-panel-header-titulo-principal" id="headear"
+        style="height: 135px!important;">
+        <mat-panel-title>
+            <img *ngIf="rutaLogo" [src]="rutaLogo" alt="" id="logo-extraccion" style="margin-right: 1rem;">
+            <div style="font-size: 40px; font-weight: bold;">EXTRACCIONES</div>
+        </mat-panel-title>
+
+
+
+        <!-- Sección de números sorteados -->
+    </mat-expansion-panel-header>
+
+    <div *ngIf="extracciones.length>0" class="row row-mt-mb body">
+
+        <!-- Carga de extracciones según cantidad por juego -->
+        <div class="div-modalidad mat-table-header-gradient"
+            *ngFor="let extraccion of extracciones; let indiceExtraccion = index"
+            [ngClass]="{ 'sin-padding': comparando }">
+            <div class="titulo-modalidad con-padding">{{extraccion.modalidad}}</div>
+
+            <div class="fila-inputs con-padding" [ngClass]="{ 'sin-padding': comparando }">
+                <ng-container *ngIf="!comparando">
+                    <div *ngFor="let input of extraccion.inputs; let indiceInput = index" class="div-inputs">
+                        <input #campo mat-input [value]="input.valor !== null ? input.valor : ''"
+                            [disabled]="!editandoExtracciones"
+                            (input)="validarInput(indiceExtraccion, indiceInput, $event)"
+                            (blur)="guardarExtraccion(indiceExtraccion, indiceInput)"
+                            (keydown)="controlarFocus($event, indiceExtraccion, indiceInput)" type="text"
+                            [ngClass]="{'input-error': !editandoExtracciones && resultadosComparacion?.[indiceExtraccion]?.[indiceInput]?.estado === 'Err'}">
+
+
+                        <!-- Numero de boldt -->
+                        <!-- <input *ngIf="resultadosComparacion[indiceExtraccion]?.[indiceInput]?.estado === 'Err' && !editandoExtracciones"
+                            disabled
+                            value="{{ resultadosComparacion[indiceExtraccion][indiceInput].num2 }}"
+                            type="text"> -->
+                    </div>
+
+                </ng-container>
+                <mat-icon *ngIf="!editandoExtracciones && !comparando"
+                    [ngClass]="tieneErroresExtraccion(indiceExtraccion) ? 'icono-error' : 'icono-exito'"
+                    class="icono">{{ tieneErroresExtraccion(indiceExtraccion) ? 'priority_high' : 'check' }}
+
+                </mat-icon>
+
+
+                <app-loading class="comparando-extraccion" *ngIf="comparando"
+                    [titulo]="'Comparando extracción'"></app-loading>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+    <div class="sin-sorteo" *ngIf="sorteoActivo == null">
+        <h2 style="width: 100%; text-align: center;">No se encontraron sorteos, esperando a sala de sorteos</h2>
+        <app-loading [titulo]="'Reintentando'"></app-loading>
+
+    </div>
+    <div class="sin-sorteo" *ngIf="sorteoActivo == null && extracciones.length==0">
+        <h2 style="width: 100%; text-align: center;">Sin sorteo iniciado, esperando a sala de sorteos</h2>
+        <app-loading [titulo]="'Reintentando'"></app-loading>
+    </div>
+
+    <!-- Botones -->
+    <div class="col s12 m12 l12 botones">
+        <button mat-flat-button class="boton mine-btnbig" (click)="navegar('menu')">SALIR</button>
+        <button mat-flat-button class="boton mine-btnbig" (click)="navegar('acta-sorteo')"
+            [hidden]="editandoExtracciones" [disabled]="!extractosCoinciden">IMPRIMIR ACTA</button>
+        <button mat-flat-button id="boton-comparar"
+            [disabled]="sorteoActivo.idestado < 30 && (sorteoActivo.sorteado == '0' || sorteoActivo.sorteado == '1')"
+            class="boton mine-btnbig" *ngIf="sorteoActivo && extracciones.length>0"
+            (click)="editandoExtracciones? compararExtracciones() : volver()">
+            {{editandoExtracciones? 'COMPARAR' : 'VOLVER'}}
+        </button>
+    </div>
+
+
+
+</mat-expansion-panel>

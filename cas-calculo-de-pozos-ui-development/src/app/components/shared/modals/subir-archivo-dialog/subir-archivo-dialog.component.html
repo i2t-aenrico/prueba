@@ -1,0 +1,37 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 class="font-inter-black titulo">Subir documento</h2>
+  </div>
+
+  <div class="dialog-content">
+    <h3 class="font-inter-black subtitulo">Tipo de documento</h3>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-select placeholder="Seleccione el tipo" [(ngModel)]="selectedTipo" name="tipoDocumento">
+        <mat-option *ngFor="let tipo of tipos" [value]="tipo">
+          {{ tipo.name }}
+        </mat-option>
+        <mat-option *ngIf="!tipos || tipos.length === 0" value="">No hay tipos disponibles</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <h3 class="font-inter-black subtitulo">Archivo</h3>
+    <div class="file-input-container" (click)="fileInput.click()">
+      <mat-form-field appearance="outline" class="full-width">
+        <input matInput [value]="fileName" placeholder="Seleccionar archivo" readonly>
+        <mat-icon matSuffix>upload_file</mat-icon>
+      </mat-form-field>
+      <input type="file" #fileInput (change)="onFileSelected($event)" hidden>
+    </div>
+
+    <div class="botones">
+      <button mat-flat-button class="font-inter-black btn-confirmar" 
+        [disabled]="!esValido"
+        (click)="onConfirmar()">
+        CONFIRMAR
+      </button>
+      <button mat-flat-button class="font-inter-black btn-cancelar" (click)="onCancelar()">
+        CANCELAR
+      </button>
+    </div>
+  </div>
+</div>

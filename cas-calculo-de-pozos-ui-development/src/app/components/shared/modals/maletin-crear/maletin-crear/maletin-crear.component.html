@@ -1,0 +1,59 @@
+<div class="container-pagina">
+  <h2 style="text-align: center">Incorporar maletin</h2>
+
+  <div class="col">
+    <form [formGroup]="forma" novalidate="novalidate">
+      <div class="col" style="display: flex; gap: 16px;">
+        <mat-form-field *ngIf="maletin.hayDatos" appearance="outline">
+          <mat-label>Maletin</mat-label>
+          <input
+            matInput
+            readonly
+            formControlName="selectedMaletinDesc"
+            name="maletin"
+          />
+        </mat-form-field>
+        <mat-form-field *ngIf="!maletin.hayDatos" appearance="outline">
+          <mat-label>Maletines Disponibles</mat-label>
+          <mat-select required [(value)]="datos.maletin">
+            <mat-option
+              *ngFor="let maletin of maletinesDisponibles"
+              [value]="maletin.id"
+            >
+              {{ maletin.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Uso</mat-label>
+          <mat-select required [(value)]="selectedUso">
+            <mat-option *ngFor="let uso of listaUsos" [value]="uso.codigo">
+              {{ uso.valor }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="btn-inferior">
+    <button
+      class="mine-btnbig"
+      mine-btnbig
+      mat-flat-button
+      mat-primary
+      mat-dialog-close
+    >
+      Cancelar
+    </button>
+    <button
+      (click)="maletinCreate()"
+      mat-dialog-close
+      class="mine-btnbig"
+      mine-btnbig
+      mat-flat-button
+      mat-primary
+    >
+      {{ nombreBoton }}
+    </button>
+  </div>
+</div>

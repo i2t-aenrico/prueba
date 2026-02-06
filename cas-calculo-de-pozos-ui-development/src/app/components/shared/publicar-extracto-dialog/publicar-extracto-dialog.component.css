@@ -1,0 +1,120 @@
+.modal-contenedor-confirmacion {
+    max-height: 70vh;
+    overflow: hidden; 
+    background-color: white; 
+}
+
+.modal-encabezado-gradiente {
+    background: linear-gradient(to right, #c5191a ,#ff6700, #c5191a); 
+    color: white;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+    margin: 0; 
+    padding: 0;
+}
+
+.modal-encabezado-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px; 
+}
+
+.modal-titulo-grupo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.modal-icono-principal {
+    color: white;
+    margin-right: 10px;
+    line-height: 1; 
+}
+
+.modal-titulo {
+    font-weight: 600;
+    padding: 0 !important;
+    color: white;
+}
+
+.modal-boton-cerrar {
+    color: white;
+}
+
+.modal-boton-cerrar:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-cuerpo {
+    padding: 25px;
+    padding-bottom: 0; 
+}
+
+.modal-mensaje-detalle {
+    font-size: 17px;
+    font-weight: 500 !important;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.modal-info-destacada {
+    background-color: #f8f8f8;
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.modal-info-destacada .info-etiqueta {
+    display: block;
+    font-size: 0.8em;
+    color: #888;
+    font-weight: 500 !important;
+    margin-top: 5px;
+}
+
+.modal-info-destacada .info-valor {
+    display: block;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+
+
+.modal-acciones {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0px;
+    background-color: white;
+    border-bottom-left-radius: 10px; 
+    border-bottom-right-radius: 10px;
+}
+
+.boton-accion-primario {
+    background-color: #3f51b5 !important;
+    color: white !important;
+    height: 45px;
+    /* padding: 0px 0px; */
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 10px;
+}
+
+.boton-accion-primario:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 10px rgba(255, 95, 109, 0.4);
+}
+
+.boton-accion-secundario {
+    height: 45px;
+    /* padding: 0 0px; */
+    font-weight: 600;
+    text-transform: uppercase;
+    border-color: #ccc !important;
+    color: #555 !important;
+}

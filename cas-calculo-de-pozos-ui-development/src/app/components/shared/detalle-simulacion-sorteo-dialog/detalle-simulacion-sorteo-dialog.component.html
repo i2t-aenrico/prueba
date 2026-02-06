@@ -1,0 +1,46 @@
+<div class="dialog-detalle-escenario">
+
+    <div class="dialog-header">
+        <h1 class="dialog-title">{{ data.encabezado.titulo }}</h1>
+        <mat-icon class="dialog-close" mat-dialog-close>close</mat-icon>
+    </div>
+
+    <div class="dialog-content">
+
+        <ng-container *ngFor="let section of data.secciones">
+
+            <div *ngIf="section.tipo === 'valor'" class="pozo-total-card">
+                <h3 class="pozo-total-card-title">{{ section.titulo }}</h3>
+                <p class="pozo-total-card-value">{{ section.valor }}</p>
+            </div>
+
+            <div *ngIf="section.tipo === 'lista'">
+                <h3 class="section-title">{{ section.titulo }}</h3>
+                <div *ngFor="let item of section.items" class="pozo-item-card">
+                    <div class="pozo-item-left">
+                        <p class="pozo-item-title">{{ item.titulo }}</p>
+                    </div>
+                    <p class="pozo-item-value">{{ item.valor }}</p>
+                </div>
+            </div>
+
+            <div *ngIf="section.tipo === 'modalidades'" class="division-premios-container">
+                <h3 class="section-title">{{ section.titulo }}</h3>
+                <div class="modalidades-grid">
+                    <div *ngFor="let modalidad of section.modalidades" class="modalidad-column">
+                        <h4 class="modalidad-titulo">{{ modalidad.titulo }}</h4>
+                        <div *ngFor="let item of modalidad.items" class="pozo-item-card">
+                            <div class="pozo-item-left">
+                                <p class="pozo-item-title">{{ item.titulo }}</p>
+                            </div>
+                            <p class="pozo-item-value">{{ item.valor }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </ng-container>
+
+    </div>
+
+</div>

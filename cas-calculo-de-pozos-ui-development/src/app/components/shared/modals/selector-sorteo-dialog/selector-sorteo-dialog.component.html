@@ -1,0 +1,102 @@
+<div class="dialog-container">
+    <!-- Header -->
+    <div class="dialog-header">
+        <div class="header-icon">
+            <mat-icon>casino</mat-icon>
+        </div>
+        <h2>Seleccionar Sorteo</h2>
+        <p class="header-subtitle">Seleccione el sorteo para cargar o consultar la bitácora</p>
+    </div>
+
+    <!-- Contenido -->
+    <div class="dialog-content">
+        <!-- Selector de sorteo -->
+        <mat-form-field appearance="outline" class="sorteo-select" *ngIf="!cargando">
+            <mat-label>Sorteo</mat-label>
+            <mat-select 
+                [value]="sorteoSeleccionado?.id" 
+                (selectionChange)="onSorteoChange($event.value)"
+                placeholder="Seleccione un sorteo...">
+                <mat-option *ngFor="let sorteo of sorteos" [value]="sorteo.id">
+                    <div class="sorteo-option">
+                        <span class="sorteo-numero">#{{ sorteo.nrosorteo }}</span>
+                        <span class="sorteo-juego">{{ sorteo.juegoDesc }}</span>
+                        <span class="sorteo-fecha">{{ sorteo.fecha_completa_display }}</span>
+                    </div>
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Información del sorteo seleccionado -->
+        <div class="sorteo-info" *ngIf="sorteoSeleccionado">
+            <div class="info-card">
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-label">Número</span>
+                        <span class="info-value">#{{ sorteoSeleccionado.nrosorteo }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Juego</span>
+                        <span class="info-value">{{ sorteoSeleccionado.juegoDesc }}</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-label">Fecha</span>
+                        <span class="info-value">{{ sorteoSeleccionado.fecha_completa_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Hora</span>
+                        <span class="info-value">{{ sorteoSeleccionado.hora }}</span>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-label">Estado</span>
+                        <span class="info-value estado-badge" [ngClass]="getEstadoClass(sorteoSeleccionado.desc_estado_sorteo)">
+                            {{ sorteoSeleccionado.desclarga_estado_sorteo }}
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Bitácora</span>
+                        <span class="info-value bitacora-badge" [ngClass]="sorteoSeleccionado.tieneBitacora ? 'tiene-bitacora' : 'sin-bitacora'">
+                            <mat-icon>{{ sorteoSeleccionado.tieneBitacora ? 'check_circle' : 'cancel' }}</mat-icon>
+                            {{ sorteoSeleccionado.tieneBitacora ? 'Cargada' : 'Sin cargar' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mensaje de acción -->
+            <div class="accion-mensaje" *ngIf="sorteoSeleccionado">
+                <mat-icon>{{ sorteoSeleccionado.tieneBitacora ? 'visibility' : 'edit' }}</mat-icon>
+                <span *ngIf="sorteoSeleccionado.tieneBitacora">
+                    Este sorteo ya tiene bitácora cargada. Se abrirá en <strong>modo consulta</strong>.
+                </span>
+                <span *ngIf="!sorteoSeleccionado.tieneBitacora">
+                    Este sorteo no tiene bitácora. Se abrirá en <strong>modo edición</strong> para cargarla.
+                </span>
+            </div>
+        </div>
+
+        <!-- Spinner de carga -->
+        <div class="loading-container" *ngIf="cargando">
+            <mat-spinner diameter="40"></mat-spinner>
+            <span>Verificando bitácora...</span>
+        </div>
+    </div>
+
+    <!-- Footer con botones -->
+    <div class="dialog-footer">
+        <button mat-stroked-button type="button" (click)="cancelar()" class="btn-cancelar">
+            <mat-icon>close</mat-icon>
+            Cancelar
+        </button>
+        <button mat-flat-button type="button" (click)="confirmar()" 
+                [disabled]="!sorteoSeleccionado || cargando" 
+                class="btn-confirmar">
+            <mat-icon>{{ sorteoSeleccionado?.tieneBitacora ? 'visibility' : 'edit' }}</mat-icon>
+            {{ sorteoSeleccionado?.tieneBitacora ? 'Consultar Bitácora' : 'Cargar Bitácora' }}
+        </button>
+    </div>
+</div>

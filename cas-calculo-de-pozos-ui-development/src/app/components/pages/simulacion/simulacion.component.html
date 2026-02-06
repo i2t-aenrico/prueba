@@ -1,0 +1,133 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+
+      <mat-expansion-panel-header style="width: 100%; text-align: center;"  *ngIf="producto">
+        <mat-panel-title class="font-inter-black">
+            <p class="titulo-centrado">
+                {{this.producto.name}}
+                <i class="material-icons" style="color: white; cursor: pointer;" matTooltip="Seleccionar Sorteo"
+                    [matMenuTriggerFor]="menuProducto">expand_more
+                </i>
+            </p>
+
+            <mat-menu #menuProducto="matMenu" yPosition="below" xPosition="before" panelClass="menu-ancho-custom">
+                <ng-container *ngIf="productosDisponibles.length > 0; else sinSorteos">
+                    <button mat-menu-item *ngFor="let s of productosDisponibles" (click)="seleccionarProducto(s)">
+                        {{ s.name }}
+                    </button>
+                </ng-container>
+                <ng-template #sinSorteos>
+                    <span class="font-inter-black mensaje-sin-sorteos">No hay sorteos disponibles</span>
+                </ng-template>
+            </mat-menu>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="contenido-arriba" *ngIf="nroSorteocerrado">
+        <div class="izquierda">
+            <form [formGroup]="formulario" class="form">
+                <h3 class="font-inter-black titulo">APUESTAS ESTIMADAS {{ this.formatearNumero(apuestasEsperadas) }}</h3>
+                <p class="font-inter-black subtitulo">Pozo en juego sorteo {{nroSorteoN1}}</p>
+                <div (click)="mostrarDetallePozoFijo()">
+                    <mat-form-field appearance="outline" style="width: 100%;">
+                        <input matInput readonly="true" value="{{formatearMonto(pozoEnJuego) }}"
+                            class="pozo-disabled">
+                    </mat-form-field>
+                </div>
+            </form>
+        </div>
+
+        <div class="derecha">
+            <form [formGroup]="formulario" class="form">
+                <h3 class="font-inter-black titulo">APUESTAS ESTIMADAS {{ this.formatearNumero(apuestasEstimadasN1) }}</h3>
+                <p class="font-inter-black subtitulo">Pozo objetivo sorteo {{nroSorteoN2}}</p>
+                <mat-form-field appearance="outline">
+                    <mat-label class="texto-input">Ingrese el pozo objetivo</mat-label>
+                    <input matInput (input)="formatearPozoInput()" formControlName="pozoObjetivo">
+                </mat-form-field>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <div class="header-pozo" *ngIf="nroSorteoMasDos">
+            <h2 class="font-inter-black">Pozo estimado por escenario sorteo {{ nroSorteoMasDos }}</h2>
+            <div>
+                <button mat-flat-button class="boton mine-btnbig" (click)="guardarPozoObjetivo()" [disabled]="!pozoObjetivoModificado">GUARDAR</button>
+                <button mat-flat-button class="boton mine-btnbig" (click)="imprimirEscenarios()">IMPRIMIR</button>
+            </div>
+        </div>
+        <div class="table-card">
+            <div class="tabla">
+                <table mat-table [dataSource]="dataSource">
+
+                    <ng-container matColumnDef="escenario">
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black"> ESCENARIO </th>
+                        <td mat-cell *matCellDef="let element" class="font-inter-black columna-escenario-nombre">
+                            {{element.nombreEscenario}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="tradicional">
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black col-sm"> TRADICIONAL </th>
+                        <td mat-cell *matCellDef="let element" class="font-inter-black icon-cell col-sm">
+                            <mat-icon class="icono" [ngClass]="{
+                                'icono-rojo': element.tradicional === 'cancel',
+                                'icono-verde': element.tradicional === 'check_circle'}">
+                                {{element.tradicional}}
+                            </mat-icon>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="laSegunda">
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black col-sm">
+                            {{ esBrinco ? 'JUNIOR' : 'LA SEGUNDA' }}
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="font-inter-black icon-cell col-sm">
+                            <mat-icon class="icono" [ngClass]="{
+                                'icono-rojo': element.laSegunda === 'cancel',
+                                'icono-verde': element.laSegunda === 'check_circle'}">
+                                {{element.laSegunda}}
+                            </mat-icon>
+                        </td>
+                    </ng-container>
+
+                    <ng-container *ngIf="!esBrinco" matColumnDef="laRevancha">
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black col-sm"> LA REVANCHA </th>
+                        <td mat-cell *matCellDef="let element" class="icon-cell" class="font-inter-black col-sm">
+                            <mat-icon class="icono" [ngClass]="{
+                                'icono-rojo': element.laRevancha === 'cancel',
+                                'icono-verde': element.laRevancha === 'check_circle'}">
+                                {{element.laRevancha}}
+                            </mat-icon>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="pozoResultante">
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black col-md"> POZO RESULTANTE </th>
+                        <td mat-cell *matCellDef="let element" class="font-inter-black pozo-resultante pozo-clickable col-md"
+                            (click)="mostrarDetalleEscenario(element); $event.stopPropagation()" tabindex="0">
+                            {{formatearMonto(element.pozoResultante)}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="alcanza">
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black"> ¿ALCANZA? </th>
+                        <td mat-cell *matCellDef="let element" class="font-inter-black alcanza">
+                            {{ element.alcanza !== null ? formatearMonto(element.alcanza) : null }}
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="mat-table-header-gradient"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="fila">
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</mat-expansion-panel>
+<div class="container-buttons-wrapper">
+    <div class="container-buttons">
+        <button mat-flat-button class="boton mine-btnbig" [routerLink]="'/menu'">VOLVER</button>  
+    </div>
+</div>

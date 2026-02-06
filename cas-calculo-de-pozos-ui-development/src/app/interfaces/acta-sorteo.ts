@@ -1,0 +1,23 @@
+export interface ActaSorteo {
+        idSorteo: string,
+        idProducto: string,
+        codJuego: number,
+        producto: string,
+        nrosorteo: number,
+        sor_estado_pgmsorteo_id_c: string,
+        desc_estado_proceso: string,
+        cod_estado_sorteo: string,
+        desc_estado: string,
+        desc_estado_sorteo: string,
+        desc_corta_estado_sorteo: string,
+        fecha: Date,
+        fechahoraproximo: Date,
+        fecha_prescripcion: Date,
+        fecha_display: string,
+        idActa: string,
+        act_horainicio: string,
+        act_horafin: string,
+        act_md5rec: string,
+        act_md5cal: string,
+        act_siendo: string
+}

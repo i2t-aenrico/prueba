@@ -1,0 +1,328 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+    <mat-expansion-panel-header class="topbar mat-expansion-panel-header-titulo-principal">
+        <mat-panel-title>
+            <h1 class="title">BITÁCORA DE SORTEO</h1>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="content">
+        <div class="contenedor-blanco">
+
+            <!-- Spinner de carga -->
+            <div class="mat-spinner" *ngIf="loading">
+                <mat-spinner></mat-spinner>
+                <span class="sr-only">{{mensaje}}</span>
+            </div>
+
+            <ng-container *ngIf="!loading && sorteoSeleccionadoDialog">
+
+                <!-- Header con info del sorteo -->
+                <div class="sorteo-header">
+                    <div class="sorteo-badge">
+                        <span class="status-indicator"></span>
+                        <span>Sorteo Nro. {{sorteo.numero}} - {{sorteo.categoria}} - {{sorteo.fecha}}</span>
+                    </div>
+                </div>
+
+                <!-- PANEL 1: DATOS DEL SORTEO -->
+                <mat-expansion-panel class="panel-interno">
+                    <mat-expansion-panel-header class="panel-header-secundario">
+                        <mat-panel-title>
+                            <mat-icon>assessment</mat-icon>
+                            <span>Datos del Sorteo</span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <div class="panel-content">
+                        <h6 class="section-title">Datos Generales</h6>
+                        <div class="data-grid">
+                            <div class="data-card">
+                                <span class="data-label">Nro. Sorteo</span>
+                                <span class="data-value">{{sorteo.numero}}</span>
+                            </div>
+                            <div class="data-card">
+                                <span class="data-label">Categoría</span>
+                                <span class="data-value">{{sorteo.categoria}}</span>
+                            </div>
+                            <div class="data-card">
+                                <span class="data-label">Fecha</span>
+                                <span class="data-value">{{sorteo.fecha}}</span>
+                            </div>
+                            <div class="data-card">
+                                <span class="data-label">Estado</span>
+                                <span class="data-value estado-ok">{{sorteo.estado}} <mat-icon>check_circle</mat-icon></span>
+                            </div>
+                            <div class="data-card">
+                                <span class="data-label">Apuestas</span>
+                                <span class="data-value">{{sorteo.apuestas | number}}</span>
+                            </div>
+                            <div class="data-card">
+                                <span class="data-label">Ganadores Totales</span>
+                                <span class="data-value">{{sorteo.ganadoresTotal | number}}</span>
+                            </div>
+                        </div>
+
+                        <h6 class="section-title m-top-row1">Números Sorteados por Modalidad</h6>
+                        <div class="modalidades-wrapper">
+                            <div class="modalidad-section" *ngFor="let modalidad of modalidades">
+                                <div class="modalidad-header">
+                                    <div class="modalidad-icon">{{modalidad.icono}}</div>
+                                    <span class="modalidad-title">{{modalidad.nombre}}</span>
+                                </div>
+                                <div class="numbers-container">
+                                    <div class="number-ball" *ngFor="let num of modalidad.numeros">{{num}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+
+                <!-- PANEL 2: POZOS Y PREMIOS -->
+                <mat-expansion-panel class="panel-interno">
+                    <mat-expansion-panel-header class="panel-header-secundario">
+                        <mat-panel-title>
+                            <mat-icon>monetization_on</mat-icon>
+                            <span>Pozos y Premios</span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <div class="panel-content">
+                        <h6 class="section-title">Distribución de Premios</h6>
+                        <div class="pozos-grid">
+                            <div class="pozo-card" *ngFor="let pozo of pozos">
+                                <div class="pozo-header">
+                                    <div class="pozo-icon">{{pozo.icono}}</div>
+                                    <span class="pozo-label">{{pozo.nombre}}</span>
+                                </div>
+                                <div class="pozo-monto">$ {{pozo.monto | number}}</div>
+                                <div class="pozo-detalle">
+                                    <div class="pozo-detalle-item">
+                                        <span class="pozo-detalle-label">Ganadores</span>
+                                        <span class="pozo-detalle-value">{{pozo.ganadores | number}}</span>
+                                    </div>
+                                    <div class="pozo-detalle-item">
+                                        <span class="pozo-detalle-label">Premio Unitario</span>
+                                        <span class="pozo-detalle-value">$ {{pozo.premioUnitario | number}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6 class="section-title m-top-row1">Próximo Sorteo</h6>
+                        <div class="pozos-grid">
+                            <div class="pozo-card proximo-sorteo">
+                                <div class="pozo-header">
+                                    <div class="pozo-icon">🎯</div>
+                                    <span class="pozo-label">Pozo Estimado</span>
+                                </div>
+                                <div class="pozo-monto color-success">$ {{proximoSorteo.pozoEstimado | number}}</div>
+                                <div class="pozo-detalle">
+                                    <div class="pozo-detalle-item">
+                                        <span class="pozo-detalle-label">Sorteo</span>
+                                        <span class="pozo-detalle-value">{{proximoSorteo.numero}}</span>
+                                    </div>
+                                    <div class="pozo-detalle-item">
+                                        <span class="pozo-detalle-label">Fecha</span>
+                                        <span class="pozo-detalle-value">{{proximoSorteo.fecha}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+
+                <!-- PANEL 3: INCIDENCIAS -->
+                <mat-expansion-panel class="panel-interno">
+                    <mat-expansion-panel-header class="panel-header-secundario">
+                        <mat-panel-title>
+                            <mat-icon>warning</mat-icon>
+                            <span>Registro de Incidencias</span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <div class="panel-content">
+                        <h6 class="section-title">Nueva Incidencia</h6>
+                        <div class="form-section">
+                            <form [formGroup]="incidenciaForm" (ngSubmit)="agregarIncidencia()">
+                                <div class="incidence-form-container">
+                                    <mat-form-field appearance="outline">
+                                        <mat-label>Tipo de Incidencia</mat-label>
+                                        <mat-select formControlName="tipo" required>
+                                            <mat-option value="">Seleccione...</mat-option>
+                                            <mat-option value="tecnico">Técnico: Bolillero</mat-option>
+                                            <mat-option value="tecnico_otro">Técnico: Otro</mat-option>
+                                            <mat-option value="operativo">Operativo: Demora</mat-option>
+                                            <mat-option value="operativo_otro">Operativo: Otro</mat-option>
+                                            <mat-option value="sistema">Sistema</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+
+                                    <mat-form-field appearance="outline">
+                                        <mat-label>Causa</mat-label>
+                                        <textarea matInput formControlName="causa" cdkTextareaAutosize cdkAutosizeMinRows="1" cdkAutosizeMaxRows="5" placeholder="Describa la causa..." required></textarea>
+                                    </mat-form-field>
+
+                                    <mat-form-field appearance="outline">
+                                        <mat-label>Solución</mat-label>
+                                        <textarea matInput formControlName="solucion" cdkTextareaAutosize cdkAutosizeMinRows="1" cdkAutosizeMaxRows="5" placeholder="Describa la solución..." required></textarea>
+                                    </mat-form-field>
+
+                                    <div class="pendiente-wrapper">
+                                        <label class="radio-label">¿Pendiente?</label>
+                                        <mat-radio-group formControlName="pendiente">
+                                            <mat-radio-button value="si">Sí</mat-radio-button>
+                                            <mat-radio-button value="no">No</mat-radio-button>
+                                        </mat-radio-group>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button mat-raised-button type="submit" class="mine-btnbig" [disabled]="!incidenciaForm.valid">
+                                        <mat-icon>add</mat-icon> Agregar Incidencia
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h6 class="section-title m-top-row1">Incidencias Registradas</h6>
+                        <div class="incidencias-list" *ngIf="incidencias.length > 0">
+                            <div class="incidencia-item" *ngFor="let inc of incidencias">
+                                <div class="incidencia-header">
+                                    <span class="incidencia-tipo">{{formatTipo(inc.tipo)}}</span>
+                                    <span class="badge" [ngClass]="inc.pendiente ? 'badge-warning' : 'badge-success'">
+                                        {{inc.pendiente ? '⏱ Pendiente' : '✓ Resuelto'}}
+                                    </span>
+                                </div>
+                                <div class="incidencia-detail">
+                                    <strong>Causa:</strong> {{inc.causa}}
+                                </div>
+                                <div class="incidencia-detail">
+                                    <strong>Solución:</strong> {{inc.solucion}}
+                                </div>
+                                <div class="incidencia-timestamp">
+                                    <mat-icon>calendar_today</mat-icon> Registrado: {{inc.timestamp}}
+                                </div>
+                                <button mat-icon-button color="warn" (click)="eliminarIncidencia(inc)" class="btn-eliminar">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="empty-state" *ngIf="incidencias.length === 0">
+                            <mat-icon>info_outline</mat-icon>
+                            <p>Aún no se han registrado incidencias para este sorteo</p>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+
+                <!-- PANEL 4: REPORTES -->
+                <mat-expansion-panel class="panel-interno">
+                    <mat-expansion-panel-header class="panel-header-secundario">
+                        <mat-panel-title>
+                            <mat-icon>description</mat-icon>
+                            <span>Documentación y Reportes</span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                <div class="panel-content">
+                    <div class="tabla-container">
+                        <table mat-table [dataSource]="dataSourceReportes" class="mat-elevation-z0 table-card"> 
+                        
+                            <ng-container matColumnDef="info">
+                                <th mat-header-cell *matHeaderCellDef>Documento</th>
+                                <td mat-cell *matCellDef="let element" style="font-weight: 600; color: #333; width: 25%">
+                                    {{element.titulo}}
+                                </td>
+                            </ng-container>
+                        
+                            <ng-container matColumnDef="descripcion">
+                                <th mat-header-cell *matHeaderCellDef>Descripción</th>
+                                <td mat-cell *matCellDef="let element" style="color: #666; font-size: 14px; width: 40%;">
+                                    {{element.descripcion}}
+                                </td>
+                            </ng-container>
+                        
+                            <ng-container matColumnDef="acciones">
+                                <th mat-header-cell *matHeaderCellDef style="text-align: center;">Acción</th>
+                                <td mat-cell *matCellDef="let element" style="width: 10%;">
+                                    <div class="reporte-acciones-container">
+                                        <button mat-flat-button class="btn-tabla btn-orange" (click)="descargarReporte(element.id)" matTooltip="Descargar">
+                                            <mat-icon>download</mat-icon>
+                                        </button>
+                                    
+                                        <button mat-flat-button class="btn-tabla btn-green" matTooltip="Enviar por Correo">
+                                            <mat-icon>mail_outline</mat-icon>
+                                        </button>
+                                    
+                                        <button mat-flat-button class="btn-tabla btn-red" matTooltip="Eliminar">
+                                            <mat-icon>delete_outline</mat-icon>
+                                        </button>
+                                    </div>
+                                </td>
+                            </ng-container>
+                        
+                            <tr mat-header-row *matHeaderRowDef="displayedColumnsReportes" class="mat-table-header-gradient"></tr>
+                            <tr mat-row *matRowDef="let row; columns: displayedColumnsReportes;"></tr>
+
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell no-data-cell" [attr.colspan]="displayedColumnsReportes.length">
+                                    No hay documentos para mostrar.
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="acciones-reporte">
+                        <button class="mine-btnbig boton-subir" mat-flat-button type="button" 
+                         (click)="abrirModalSubirDocumento()">
+                            + Subir documento
+                        </button>
+                    </div>
+                </div>
+                </mat-expansion-panel>
+
+                <!-- PANEL 5: LOGS -->
+                <mat-expansion-panel class="panel-interno">
+                    <mat-expansion-panel-header class="panel-header-secundario">
+                        <mat-panel-title>
+                            <mat-icon>history</mat-icon>
+                            <span>Historial de Eventos</span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <div class="panel-content">
+                        <div class="tabla-container">
+                            <table mat-table [dataSource]="dataSourceLogs" class="mat-elevation-z0 table-card">
+                                <ng-container matColumnDef="usuario">
+                                    <th mat-header-cell *matHeaderCellDef>Usuario</th>
+                                    <td mat-cell *matCellDef="let element" class="log-user">{{element.usuario}}</td>
+                                </ng-container>
+                                <ng-container matColumnDef="accion">
+                                    <th mat-header-cell *matHeaderCellDef>Acción</th>
+                                    <td mat-cell *matCellDef="let element">{{element.accion}}</td>
+                                </ng-container>
+                                <ng-container matColumnDef="timestamp">
+                                    <th mat-header-cell *matHeaderCellDef>Timestamp</th>
+                                    <td mat-cell *matCellDef="let element" class="log-timestamp">{{element.timestamp}}</td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumnsLogs" class="mat-table-header-gradient"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumnsLogs;"></tr>
+                            </table>
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+
+            </ng-container>
+            <div class="footer-actions">
+                <button class="mine-btnbig" mat-flat-button type="button" routerLink="/menu">
+                    Volver
+                </button>
+                <button class="mine-btnbig" mat-flat-button type="button" (click)="guardarBitacora()">
+                    Guardar bitácora
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+</mat-expansion-panel>

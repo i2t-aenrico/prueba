@@ -1,0 +1,69 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+  <mat-expansion-panel-header class="topbar mat-expansion-panel-header-titulo-principal">
+    <h1 class="title font-inter-bold">RESULTADOS</h1>
+  </mat-expansion-panel-header>
+
+  <main class="container-principal">
+    <div class="contenedor-blanco">
+      <section class="card">
+        <table class="table resultados tabla">
+          <thead class="mat-table-header-gradient">
+            <tr>
+              <th>Modalidad</th>
+              <th>1º Premio</th>
+              <th>2º Premio</th>
+              <th>3º Premio</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let r of resultados; trackBy: trackByRes">
+              <td class="mod modalidad">{{ r.modalidad }}</td>
+
+              <!-- 1º Premio -->
+              <td class="premio">
+                <ng-container *ngIf="r.ganadoresPorPremio && r.ganadoresPorPremio[0] > 0; else vac1">
+                  <div class="ganadores">{{ r.ganadoresPorPremio[0] }} ganadores</div>
+                  <div class="importe" *ngIf="getImp(r,0) as m">
+                    {{ utilsService.formatearMonto(m) }}
+                  </div>
+                </ng-container>
+                <ng-template #vac1><span class="vacante">VACANTE</span></ng-template>
+              </td>
+
+              <!-- 2º Premio -->
+              <td class="premio">
+                <ng-container *ngIf="r.ganadoresPorPremio && r.ganadoresPorPremio[1] > 0; else vac2">
+                  <div class="ganadores">{{ r.ganadoresPorPremio[1] }} ganadores</div>
+                  <div class="importe" *ngIf="getImp(r,1) as m">
+                    {{ utilsService.formatearMonto(m) }}
+                  </div>
+                </ng-container>
+                <ng-template #vac2><span class="vacante">{{ r.modalidad == 'EXTRA' || r.modalidad == 'SIEMPRE SALE' ||
+                    r.modalidad == 'REVANCHA' ? '' : 'VACANTE' }}</span></ng-template>
+              </td>
+
+              <!-- 3º Premio -->
+              <td class="premio">
+                <ng-container *ngIf="r.ganadoresPorPremio && r.ganadoresPorPremio[2] > 0; else vac3">
+                  <div class="ganadores">{{ r.ganadoresPorPremio[2] }} ganadores</div>
+                  <div class="importe" *ngIf="getImp(r,2) as m">
+                    {{ utilsService.formatearMonto(m) }}
+                  </div>
+                </ng-container>
+                <ng-template #vac3><span class="vacante">{{ r.modalidad == 'EXTRA' || r.modalidad == 'SIEMPRE SALE' ||
+                    r.modalidad == 'REVANCHA' ? '' : 'VACANTE' }}</span></ng-template>
+              </td>
+            </tr>
+
+            <tr *ngIf="!resultados?.length">
+              <td colspan="4" class="muted">Sin resultados publicados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <!-- Tabla: Resultados -->
+  </main>
+
+</mat-expansion-panel>

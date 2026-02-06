@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+}
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 100%;
+  /* background: #1a1a1a;  */
+  text-align: center;
+  padding: 20px;
+  /* color: white; */
+}
+/* Primer div */
+.pozo-estimado {
+  font-size: 46px;
+  font-weight: bold;
+  margin-top: 1rem;
+  /* border: 1px solid black */
+}
+/* Segundo div */
+.proximo-sorteo .titulo {
+  font-size: 40px;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+.fecha {
+  font-size: 40px;
+  font-weight: 100 !important;
+  margin-top: 8px;
+}
+.proximo-sorteo,
+.pozo-info {
+  color: #ff6700;
+  background-color: white;
+  width: 65%;
+  border-radius: 2.5rem;
+}
+
+.proximo-sorteo {
+  height: 185px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 1201px;
+}
+.pozo-info {
+  height: 370px;
+  min-width: 1201px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.pozo-info .logo {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 10rem;
+}
+.pozo-info .pozo-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  line-height: 1;
+}
+.pozo-info .pozo-titulo {
+  font-size: 51pt;
+  font-weight: bold;
+}
+.pozo-info .pozo-monto {
+  font-size: 81px;
+  font-weight: bold;
+}

@@ -1,0 +1,36 @@
+.btn-inferior {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+th.mat-header-cell,
+td.mat-cell {
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.mat-table-header-gradient th {
+  background: none !important;
+  border: none !important;
+  padding: 15px 20px;
+  overflow: hidden;
+
+}
+.tooltip-icon {
+  color: #16130f;
+  margin-right: 4px;
+}
+.table-card {
+  width: 100%;
+  border-radius: 1.5rem
+}
+.tabla {
+  border-collapse: collapse;
+  /* border: 1px solid #a7a7a7; */
+  /* border-radius: 6px; */
+  overflow: hidden;
+  background: #fff;
+  border-radius: 1.5rem;
+}

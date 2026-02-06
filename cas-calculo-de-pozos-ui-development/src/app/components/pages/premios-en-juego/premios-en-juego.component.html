@@ -1,0 +1,48 @@
+<mat-expansion-panel [expanded]="true" [disabled]="true">
+    <mat-expansion-panel-header class="header-panel">
+        <h1 class="title font-inter-bold ">PREMIOS EN JUEGO</h1>
+    </mat-expansion-panel-header>
+    <div class="content">
+        <div class="contenedor-blanco">
+            <div class="table-card" *ngIf="!loading && premios?.length">
+                <table mat-table [dataSource]="premios" class="tabla">
+                    <ng-container matColumnDef="modalidad" >
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black">
+                            MODALIDAD
+                        </th>
+                        <td mat-cell *matCellDef="let m" class="font-inter-bold">
+                            {{ m.modalidadNombre }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="primerPremio" >
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black">
+                            1° PREMIO
+                        </th>
+                        <td mat-cell *matCellDef="let m" class="font-inter-bold premios">
+                            {{ m.modalidadNombre.toLowerCase().trim() === 'extra' ? '' : utilsService.formatearMonto(m.primerPremio ?? 0) }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="pozoEnJuego" >
+                        <th mat-header-cell *matHeaderCellDef class="font-inter-black">
+                            POZO EN JUEGO
+                        </th>
+                        <td mat-cell *matCellDef="let m" class="font-inter-bold premios">
+                            {{ utilsService.formatearMonto(m.pozoEnJuego ?? 0) }}
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="mat-table-header-gradient"></tr>
+                    <tr mat-row *matRowDef="let row;columns:displayedColumns"></tr>
+                </table>
+            </div>
+             <div *ngIf="loading" class="container-spinner">
+                    <mat-spinner></mat-spinner>
+                    <span class="sr-only">Cargando....</span>
+                </div>
+                <div *ngIf="!premios?.length && !loading">
+                    <span colspan="3" class="span-vacio">
+                        Sin datos de premios para mostrar.
+                    </span>
+                </div>
+        </div>
+    </div>
+</mat-expansion-panel>
